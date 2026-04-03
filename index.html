@@ -1,65 +1,297 @@
-그럼 내가 만들고 싶은걸 설명할테니, 코드를 생성해주고 그걸 바탕으로 다음단계로 어디에 어떻게 하는지 쉽게 설명해줘.
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>초등 6학년 영단어 마스터</title>
+    <style>
+        :root {
+            --primary: #4CAF50;
+            --secondary: #81C784;
+            --background: #F1F8E9;
+            --text: #333333;
+        }
+        body {
+            font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #app-container {
+            width: 100%;
+            max-width: 480px; /* 스마트폰 화면 크기에 최적화 */
+            background-color: white;
+            min-height: 100vh;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            padding-bottom: 60px;
+        }
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            position: relative;
+        }
+        .score-board {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #E8F5E9;
+            padding: 10px 20px;
+            border-bottom: 2px solid var(--secondary);
+        }
+        .stars { color: #FFC107; font-size: 1.2rem; }
+        .score { font-weight: bold; color: var(--primary); }
+        .nav-tabs {
+            display: flex;
+            justify-content: space-around;
+            background-color: white;
+            border-bottom: 2px solid #eee;
+        }
+        .tab {
+            padding: 12px 0;
+            flex: 1;
+            text-align: center;
+            cursor: pointer;
+            font-weight: bold;
+            color: #777;
+        }
+        .tab.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+        .section { display: none; padding: 20px; }
+        .section.active { display: block; }
+        
+        /* 학습 섹션 스타일 */
+        .word-card {
+            background: white;
+            border: 2px solid var(--secondary);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .word-info h3 { margin: 0 0 5px 0; font-size: 1.4rem; color: var(--primary); }
+        .word-info p { margin: 0; color: #666; font-size: 0.9rem; }
+        .audio-btn {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        
+        /* 퀴즈 섹션 스타일 */
+        .quiz-container { text-align: center; }
+        .quiz-question { font-size: 1.5rem; margin-bottom: 20px; font-weight: bold; }
+        .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+        .quiz-option {
+            padding: 12px;
+            border: 2px solid var(--secondary);
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: 0.2s;
+        }
+        .quiz-option:hover { background: var(--secondary); color: white; }
+    </style>
+</head>
+<body>
 
+<div id="app-container">
+    <header>영단어 마스터</header>
+    
+    <div class="score-board">
+        <div class="stars" id="star-display">☆☆☆☆☆</div>
+        <div class="score">점수: <span id="score-display">0</span>점</div>
+    </div>
 
+    <div class="nav-tabs">
+        <div class="tab active" onclick="switchTab('learning')">학습</div>
+        <div class="tab" onclick="switchTab('quiz')">학습 점검</div>
+    </div>
 
-[바이브 코딩 요청]
+    <div id="learning-section" class="section active">
+        <h2>Day 1 학습</h2>
+        <div id="word-list"></div>
+        <button class="btn" onclick="completeLearning()">학습 완료하기</button>
+    </div>
 
-초등학교 6학년 학생들이 초등6학년 영어 교육과정에 수록되어 있거나 비슷한 수준의 영단어를 혼자서도 공부하는 앱을 만들고 싶다. 그리고 이것은 학생들의 스마트폰이나 태블릿에서도 충분히 잘 열리고 보여야 한다. 이 앱은 [학습] 섹션과 [퀴즈]섹션과 [작문]섹션으로 나누어진다.  앱의 분위기와 깔끔하고 산뜻한 느낌으로 제작해줘라.
+    <div id="quiz-section" class="section">
+        <h2>Day 1 퀴즈</h2>
+        <div id="quiz-content" class="quiz-container">
+            </div>
+    </div>
+</div>
 
+<script>
+    // 상태 관리 변수
+    let score = 0;
+    let startTime = 0;
+    let currentQuizIndex = 0;
+    
+    // Day 1 단어 데이터 (형태: 단어, 발음기호, 한글발음, 뜻)
+    const day1Words = [
+        { en: "beautiful", phonetics: "[bju:tɪfl]", krPronounce: "뷰리풀", kr: "아름다운" },
+        { en: "important", phonetics: "[ɪmˈpɔːrtnt]", krPronounce: "임포턴트", kr: "중요한" },
+        { en: "library", phonetics: "[ˈlaɪbreri]", krPronounce: "라이브러리", kr: "도서관" },
+        { en: "science", phonetics: "[ˈsaɪəns]", krPronounce: "사이언스", kr: "과학" },
+        { en: "friend", phonetics: "[frend]", krPronounce: "프렌드", kr: "친구" }
+        // 테스트를 위해 5개만 기재 (실제로는 10개로 확장 가능)
+    ];
 
+    // 앱 시작 시 실행
+    window.onload = () => {
+        startTime = new Date();
+        renderLearningWords();
+        updateScoreBoard();
+    };
 
-1. 학습 섹션
+    // 탭 전환 기능
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+        document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+        
+        if (tabId === 'learning') {
+            document.querySelectorAll('.tab')[0].classList.add('active');
+            document.getElementById('learning-section').classList.add('active');
+        } else if (tabId === 'quiz') {
+            document.querySelectorAll('.tab')[1].classList.add('active');
+            document.getElementById('quiz-section').classList.add('active');
+            startQuiz();
+        }
+    }
 
-1Day~30Day가 Part1,  Part2는 31Day~60Day 이런식으로 나누어지고, 갈수록 영단어가 조금씩 어려워지도록 한다.
+    // 단어장 화면에 그리기
+    function renderLearningWords() {
+        const listContainer = document.getElementById('word-list');
+        listContainer.innerHTML = '';
+        
+        day1Words.forEach(word => {
+            const card = document.createElement('div');
+            card.className = 'word-card';
+            card.innerHTML = `
+                <div class="word-info">
+                    <h3>${word.en} <span style="font-size:0.9rem; color:#888;">${word.phonetics}</span></h3>
+                    <p>(${word.krPronounce}) - <b>${word.kr}</b></p>
+                </div>
+                <button class="audio-btn" onclick="playAudio('${word.en}')">🔊</button>
+            `;
+            listContainer.appendChild(card);
+        });
+    }
 
-이 섹션은 말 그대로 영어단어를 학습하는 섹션이다.
+    // TTS 원어민 음성 재생
+    function playAudio(text) {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        window.speechSynthesis.speak(utterance);
+    }
 
-1회 시도시, 10개의 영어 단어가 주어지며 이를 학습할 수 있는 형태로 진행된다.  제시되는 영단어의 형태는 다음과 같다.
+    // 학습 완료 버튼 클릭 시
+    function completeLearning() {
+        const endTime = new Date();
+        const timeDiff = Math.floor((endTime - startTime) / 1000); // 초 단위
+        const minutes = Math.floor(timeDiff / 60);
+        const seconds = timeDiff % 60;
+        
+        addScore(10); // 학습 완료 보상 10점
+        alert(`학습을 완료했습니다! 소요 시간: ${minutes}분 ${seconds}초\n보상으로 10점을 획득했습니다.`);
+        switchTab('quiz'); // 바로 퀴즈 탭으로 이동
+    }
 
-영단어(발음기호)(영어를 한글로 읽을때 어떻게 읽히는지)-음성으로 들어보기- 한글 뜻
+    // 점수 및 별 업데이트 로직
+    function addScore(points) {
+        score += points;
+        if (score < 0) score = 0;
+        updateScoreBoard();
+    }
 
-예시: beautiful(발음기호)(뷰리풀)-스피커버튼 누르면 원어민 음성나옴 - 아름다운
+    function updateScoreBoard() {
+        document.getElementById('score-display').innerText = score;
+        // 200점당 별 1개 (최대 5개)
+        const starCount = Math.min(5, Math.floor(score / 200));
+        let starString = "";
+        for (let i = 0; i < 5; i++) {
+            starString += (i < starCount) ? "★" : "☆";
+        }
+        document.getElementById('star-display').innerText = starString;
+    }
 
-이렇게 10개의 단어가 주어지는 것이다. 학습을 완료하였으면 스스로 학습완료 버튼을 누르도록 하며, 소요된 시간이 화면에 등장하도록 해줘라. 1일 학습이 완료되면 별을 추가하고 점수 10점을 누적한다.
+    // 퀴즈 시작 (간단한 객관식 형태)
+    function startQuiz() {
+        currentQuizIndex = 0;
+        renderQuiz();
+    }
 
+    function renderQuiz() {
+        if (currentQuizIndex >= day1Words.length) {
+            document.getElementById('quiz-content').innerHTML = `
+                <h3>오늘의 퀴즈 완료!</h3>
+                <button class="btn" onclick="switchTab('learning')">다시 학습으로</button>
+            `;
+            return;
+        }
 
+        const currentWord = day1Words[currentQuizIndex];
+        // 오답 보기 생성 (간략화)
+        let options = [currentWord.kr, "사과", "학교", "컴퓨터"]; 
+        options = options.sort(() => Math.random() - 0.5); // 보기 섞기
 
-2. 학습 점검 섹션
+        let quizHTML = `
+            <div class="quiz-question">${currentWord.en}</div>
+            <p>위 단어의 알맞은 뜻을 고르세요.</p>
+            <div class="quiz-options">
+        `;
+        
+        options.forEach(opt => {
+            quizHTML += `<div class="quiz-option" onclick="checkAnswer('${opt}', '${currentWord.kr}')">${opt}</div>`;
+        });
+        
+        quizHTML += `</div>`;
+        document.getElementById('quiz-content').innerHTML = quizHTML;
+    }
 
-학습을 마치면, 바로 오늘 학습한 10개의 영단어를 테스트 할 수 있는 퀴즈 섹션으로 전환된다.
+    // 정답 확인
+    function checkAnswer(selected, correct) {
+        if (selected === correct) {
+            alert('정답입니다! +5점');
+            addScore(5);
+        } else {
+            alert(`틀렸습니다. 정답은 '${correct}' 입니다. (-2점)`);
+            addScore(-2);
+        }
+        currentQuizIndex++;
+        renderQuiz();
+    }
+</script>
 
-영어 스펠링을 제시하고 보기에서 한글 뜻을 고르게 하는 방식
-
-한글 뜻을 제시하고, 영어 스펠링을 적게 하는 방식
-
-객관식과 주관식(쓰기)의 형태를 적절히 섞어서 만든다. 
-
-5개의 문제를 제시하고, 하나의 문제를 맞힐때마다 5점씩 부여한다.
-
-만약, 틀린 단어가 있다면 추후 복습점검 섹션에서 해당 단어를 자주 노출시킨다.
-
-
-
-3. 복습 퀴즈 섹션: 이것은 지금까지 학습한 영어단어를 전반적으로 복습하는 섹션이며 
-
-지금까지 학습한 기록에 기반하여, 영어단어에 대한 복습 및 점검을 수행한다.
-
-화면에 영어단어가 보이고 주변에 정답을 포함한 다른 단어가 배치되면 정답을 클릭하는 방식
-
-여러개의 영어 단어와 한글 뜻을 선으로 이어서 매칭시키는 방식,  그림을 보여주고 스펠링을 보기에서 고르는 방식, 한글뜻을 제시하고 스펠링을 직접 입력하는 방식 등 다양하고 재밌는 형태로 퀴즈를 만들어라
-
-해당 퀴즈에서 틀린 영어단어는 개인 영어단어장에 누적 기록해 주도록 만들어라.
-
-
-
-
-
-4. 작문 섹션
-
-해당 영어단어를 사용하여 만들 수 있는 간단한 문장을 제시하고, 해당 영어단어를 써야 하는 곳에는 공간을 제시해라. 그리고 보기에 해당 영단어를 포함한 4개정도의 영단어를 무작위로 제시해라.  
-
-
-
-5. 점수 및 보상 체계 
-
-지금까지 학습, 점검, 퀴즈 등으로 부여받은 점수를 누적관리할 수 있도록 해라. 만약 틀리는 경우 한 문제당 2점씩 감점된다. 별을 채우는 칸이 총 5개의 빈 별이 있고 200점이 누적될때마다 별 하나가 노랗게 색칠된다. 
+</body>
+</html>
