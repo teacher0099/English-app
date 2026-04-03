@@ -10,7 +10,6 @@
             --secondary: #81C784;
             --background: #F1F8E9;
             --text: #333333;
-            --danger: #FF5252;
         }
         body {
             font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
@@ -67,7 +66,6 @@
         .section { display: none; padding: 20px; padding-bottom: 60px; }
         .section.active { display: block; }
         
-        /* 공통 스타일 */
         h2 { color: var(--primary); margin-top: 0; border-bottom: 2px dashed var(--secondary); padding-bottom: 10px; }
         .btn {
             display: block; width: 100%; padding: 15px; background-color: var(--primary);
@@ -75,11 +73,7 @@
             font-weight: bold; margin-top: 15px; cursor: pointer; transition: 0.2s;
         }
         .btn:hover { background-color: #388E3C; }
-        .btn-outline {
-            background-color: white; color: var(--primary); border: 2px solid var(--primary);
-        }
         
-        /* 학습 섹션 */
         .day-selector { margin-bottom: 20px; padding: 10px; width: 100%; border-radius: 5px; border: 1px solid #ccc; font-size: 1rem;}
         .word-card {
             background: white; border: 2px solid var(--secondary); border-radius: 10px;
@@ -93,7 +87,6 @@
             border-radius: 50%; width: 45px; height: 45px; font-size: 1.2rem; cursor: pointer;
         }
         
-        /* 퀴즈 공통 */
         .quiz-card { text-align: center; background: #fafafa; padding: 20px; border-radius: 10px; border: 1px solid #eee; }
         .quiz-question { font-size: 1.8rem; margin-bottom: 20px; font-weight: bold; color: var(--primary); }
         .quiz-options { display: flex; flex-direction: column; gap: 10px; }
@@ -104,9 +97,7 @@
         .quiz-option:hover { background: var(--secondary); color: white; }
         .input-box { width: 90%; padding: 12px; font-size: 1.2rem; border: 2px solid var(--secondary); border-radius: 8px; margin-bottom: 15px; text-align: center; }
         
-        /* 작문 섹션 */
         .sentence-box { font-size: 1.3rem; line-height: 1.6; margin-bottom: 20px; padding: 20px; background: #E8F5E9; border-radius: 10px; }
-        .blank { display: inline-block; width: 80px; border-bottom: 2px solid #333; text-align: center; font-weight: bold; color: var(--primary); }
     </style>
 </head>
 <body>
@@ -131,7 +122,7 @@
         <select id="day-select" class="day-selector" onchange="loadDayWords()">
             <option value="1">Part 1 - Day 1</option>
             <option value="2">Part 1 - Day 2</option>
-            </select>
+        </select>
         <div id="word-list"></div>
         <button class="btn" id="finish-learn-btn" onclick="completeLearning()">학습 완료하기</button>
         <p id="time-display" style="text-align:center; color:#666; font-weight:bold;"></p>
@@ -146,9 +137,9 @@
     </div>
 
     <div id="review-section" class="section">
-        <h2>나의 오답 복습</h2>
+        <h2>누적 복습 퀴즈</h2>
         <div id="review-content" class="quiz-card">
-            <p>지금까지 틀렸던 단어들을 다시 점검해 볼까요?</p>
+            <p>지금까지 배운 단어들을 무작위로 복습합니다. (틀렸던 단어는 더 자주 등장해요!)</p>
             <button class="btn" onclick="startReviewQuiz()">복습 시작</button>
         </div>
     </div>
@@ -163,8 +154,7 @@
 </div>
 
 <script>
-    // --- 1. 데이터 베이스 ---
-    // (예시로 2일차 분량과 작문 데이터 제공. 원장님께서 이 패턴대로 단어를 무한히 추가하실 수 있습니다.)
+    // 단어 데이터베이스
     const wordDB = {
         1: [
             { en: "beautiful", phonetics: "[bju:tɪfl]", krPronounce: "뷰리풀", kr: "아름다운" },
@@ -193,15 +183,13 @@
         { sentence: "Reading a _____ is fun.", answer: "book", options: ["book", "milk", "friend", "library"] }
     ];
 
-    // --- 2. 상태 관리 (로컬 스토리지 연동) ---
     let userData = JSON.parse(localStorage.getItem('vocabAppData')) || {
         score: 0,
-        wrongWords: [], // 오답 단어장
+        wrongWords: [], 
         currentDay: 1
     };
 
     let startTime = null;
-    let timerInterval = null;
     let quizList = [];
     let currentQIndex = 0;
 
@@ -216,7 +204,6 @@
         updateScoreBoard();
     }
 
-    // --- 3. 공통 기능 ---
     function switchTab(tabId) {
         document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
         document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
@@ -227,7 +214,7 @@
 
     function addScore(points) {
         userData.score += points;
-        if (userData.score < 0) userData.score = 0; // 마이너스 방지
+        if (userData.score < 0) userData.score = 0; 
         saveData();
     }
 
@@ -245,10 +232,9 @@
         window.speechSynthesis.speak(utterance);
     }
 
-    // --- 4. 학습 섹션 로직 ---
     function loadDayWords() {
         const day = document.getElementById('day-select').value;
-        userData.currentDay = day;
+        userData.currentDay = parseInt(day);
         saveData();
         
         const listContainer = document.getElementById('word-list');
@@ -283,31 +269,63 @@
         setTimeout(() => { alert("학습 점검 퀴즈로 넘어갑니다."); switchTab('quiz'); }, 1500);
     }
 
-    // --- 5. 학습 점검 퀴즈 로직 (다양한 유형) ---
+    // 퀴즈 시작 오류 수정 완료
     function startDailyQuiz() {
         const day = userData.currentDay;
         const words = [...(wordDB[day] || [])];
         if (words.length === 0) return alert("해당 일차의 단어가 없습니다.");
         
-        // 랜덤으로 5문제 출제
         quizList = words.sort(() => Math.random() - 0.5).slice(0, 5);
         currentQIndex = 0;
-        renderQuiz('quiz-content', nextDailyQuiz);
+        renderQuiz('quiz-content'); // 오류 원인이었던 알 수 없는 명령어 삭제
     }
 
-    function renderQuiz(containerId, nextFunction) {
+    // 복습 퀴즈 기획 의도에 맞게 로직 수정 완료
+    function startReviewQuiz() {
+        let allLearned = [];
+        // 1일부터 현재 선택된 일차까지의 모든 단어를 모음
+        for(let i = 1; i <= userData.currentDay; i++) {
+            if(wordDB[i]) allLearned.push(...wordDB[i]);
+        }
+
+        if (allLearned.length === 0) return alert("학습한 단어가 없습니다.");
+
+        let reviewPool = [];
+        
+        // 1. 틀린 단어(약점)들을 먼저 최대 5개 뽑아서 넣음 (가중치 부여)
+        if (userData.wrongWords.length > 0) {
+            let wrongShuffle = [...userData.wrongWords].sort(() => Math.random() - 0.5);
+            reviewPool.push(...wrongShuffle.slice(0, 5));
+        }
+
+        // 2. 남은 자리는 지금까지 배운 전체 단어 중에서 무작위로 채워서 총 10문제 생성
+        let randomShuffle = allLearned.sort(() => Math.random() - 0.5);
+        for (let w of randomShuffle) {
+            if (reviewPool.length >= 10) break;
+            // 중복 방지: 이미 뽑힌 단어가 아니면 추가
+            if (!reviewPool.find(existing => existing.en === w.en)) {
+                reviewPool.push(w);
+            }
+        }
+
+        // 완성된 10문제를 다시 한 번 골고루 섞어줌
+        quizList = reviewPool.sort(() => Math.random() - 0.5);
+        currentQIndex = 0;
+        renderQuiz('review-content');
+    }
+
+    function renderQuiz(containerId) {
         if (currentQIndex >= quizList.length) {
+            const returnTab = containerId === 'quiz-content' ? 'learning' : 'learning';
             document.getElementById(containerId).innerHTML = `
-                <h3>퀴즈 완료!</h3>
-                <button class="btn" onclick="switchTab('learning')">학습으로 돌아가기</button>
+                <h3>퀴즈 완료! 모두 풀었습니다.</h3>
+                <button class="btn" onclick="switchTab('${returnTab}')">학습으로 돌아가기</button>
             `;
             return;
         }
 
         const q = quizList[currentQIndex];
         const container = document.getElementById(containerId);
-        
-        // 문제 유형 랜덤 결정 (0: 영->한 객관식, 1: 한->영 객관식, 2: 주관식 스펠링)
         const type = Math.floor(Math.random() * 3);
         let html = "";
 
@@ -316,7 +334,6 @@
             const questionText = isEnToKr ? q.en : q.kr;
             const correctAnswer = isEnToKr ? q.kr : q.en;
             
-            // 오답 보기 생성
             let options = [correctAnswer];
             let pool = [];
             Object.values(wordDB).forEach(arr => pool.push(...arr));
@@ -331,13 +348,12 @@
 
             html = `
                 <div class="quiz-question">${questionText}</div>
-                <p>알맞은 뜻을 고르세요.</p>
+                <p>알맞은 뜻(또는 단어)을 고르세요.</p>
                 <div class="quiz-options">
-                    ${options.map(opt => `<div class="quiz-option" onclick="checkAnswer('${opt}', '${correctAnswer}', ${isEnToKr ? 'true' : 'false'})">${opt}</div>`).join('')}
+                    ${options.map(opt => `<div class="quiz-option" onclick="checkAnswer('${opt}', '${correctAnswer}')">${opt}</div>`).join('')}
                 </div>
             `;
         } else {
-            // 주관식
             html = `
                 <div class="quiz-question">${q.kr}</div>
                 <p>영어 스펠링을 입력하세요.</p>
@@ -347,10 +363,12 @@
         }
         
         container.innerHTML = html;
-        if(type === 2) document.getElementById('spell-input').focus();
+        if(type === 2) {
+            setTimeout(() => document.getElementById('spell-input').focus(), 100);
+        }
     }
 
-    function checkAnswer(selected, correct, isObj) {
+    function checkAnswer(selected, correct) {
         handleAnswerResult(selected === correct);
     }
 
@@ -367,32 +385,19 @@
         } else {
             alert(`틀렸습니다. 정답은 '${q.en} (${q.kr})' 입니다. (-2점)`);
             addScore(-2);
-            // 오답 단어장에 추가 (중복 방지)
+            // 틀린 단어를 기기 메모리에 누적 저장
             if (!userData.wrongWords.find(w => w.en === q.en)) {
                 userData.wrongWords.push(q);
                 saveData();
             }
         }
         currentQIndex++;
-        // 현재 활성화된 탭에 따라 렌더링 분기
-        if(document.getElementById('quiz-section').classList.contains('active')) {
-            renderQuiz('quiz-content');
-        } else {
-            renderQuiz('review-content');
-        }
+        
+        // 현재 어느 탭에 있는지 확인하여 그 화면을 다시 렌더링
+        const activeContainer = document.getElementById('quiz-section').classList.contains('active') ? 'quiz-content' : 'review-content';
+        renderQuiz(activeContainer);
     }
 
-    // --- 6. 복습 퀴즈 로직 ---
-    function startReviewQuiz() {
-        if (userData.wrongWords.length === 0) {
-            return alert("틀린 단어가 없습니다! 훌륭해요!");
-        }
-        quizList = [...userData.wrongWords].sort(() => Math.random() - 0.5).slice(0, 10);
-        currentQIndex = 0;
-        renderQuiz('review-content');
-    }
-
-    // --- 7. 작문 섹션 로직 ---
     function startWritingQuiz() {
         quizList = [...writingDB].sort(() => Math.random() - 0.5);
         currentQIndex = 0;
