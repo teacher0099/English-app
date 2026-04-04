@@ -6,8 +6,8 @@
     <title>초등 6학년 영단어 마스터</title>
     <style>
         :root {
-            --primary: #FFD60A; /* 쨍하고 트렌디한 노란색 배경 */
-            --secondary: #4CAF50; /* 앱 메인 초록색 */
+            --primary: #FFD60A; 
+            --secondary: #4CAF50; 
             --background: #F1F8E9; 
             --text: #333333;
         }
@@ -30,104 +30,53 @@
             position: relative;
         }
         
-        /* === 🌟 완벽하게 탈바꿈한 로그인 화면 CSS === */
+        /* 로그인 화면 CSS */
         #login-overlay {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background-color: var(--primary); /* 전체 노란색 배경 */
+            background-color: var(--primary); 
             display: flex; flex-direction: column;
             justify-content: center; align-items: center; z-index: 1000;
         }
-
-        /* 일러스트 영역 */
-        .login-illustration {
-            font-size: 7rem; 
-            line-height: 1;
-            margin-bottom: 20px;
-            text-shadow: 0 10px 20px rgba(0,0,0,0.1); 
-            animation: float 3s ease-in-out infinite; 
-        }
-
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-15px); }
-            100% { transform: translateY(0px); }
-        }
-
-        /* 압도적인 중앙 정렬 VOCA 타이틀 */
-        .title-group {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-        .title-group h1 {
-            color: #111; 
-            font-size: 5.5rem; 
-            font-weight: 900; 
-            font-family: 'Arial Black', sans-serif;
-            letter-spacing: 2px;
-            margin: 0; 
-            line-height: 1;
-        }
-        .title-group p {
-            color: #222; 
-            font-size: 1.3rem; 
-            font-weight: 800; 
-            margin-top: 10px; 
-            margin-bottom: 0;
-        }
-
-        /* 정식 구글 로그인 버튼 */
-        .login-bottom {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            width: 100%;
-        }
-        .login-guide {
-            color: #444; font-size: 1rem; font-weight: bold; margin-bottom: 15px;
-        }
+        .login-illustration { font-size: 7rem; line-height: 1; margin-bottom: 20px; text-shadow: 0 10px 20px rgba(0,0,0,0.1); animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0px); } }
+        .title-group { text-align: center; margin-bottom: 60px; }
+        .title-group h1 { color: #111; font-size: 5.5rem; font-weight: 900; font-family: 'Arial Black', sans-serif; letter-spacing: 2px; margin: 0; line-height: 1; }
+        .title-group p { color: #222; font-size: 1.3rem; font-weight: 800; margin-top: 10px; margin-bottom: 0; }
+        .login-bottom { display: flex; flex-direction: column; align-items: center; width: 100%; }
+        .login-guide { color: #444; font-size: 1rem; font-weight: bold; margin-bottom: 15px; }
         .modern-google-btn {
-            background-color: white; 
-            color: #333; 
-            width: 80%; 
-            max-width: 320px;
-            padding: 14px 20px; 
-            font-size: 1.1rem;
-            border: 1px solid #ddd; 
-            border-radius: 8px; 
-            cursor: pointer; 
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05); 
-            display: flex; 
-            align-items: center;
-            justify-content: center; 
-            gap: 15px; 
-            transition: 0.2s;
+            background-color: white; color: #333; width: 80%; max-width: 320px;
+            padding: 14px 20px; font-size: 1.1rem; border: 1px solid #ddd; border-radius: 8px; 
+            cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.05); display: flex; 
+            align-items: center; justify-content: center; gap: 15px; transition: 0.2s;
         }
         .modern-google-btn:hover { background-color: #f8f8f8; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
         .modern-google-btn img { width: 24px; height: 24px; }
-
-        /* 🌟 제작자 워터마크 추가 */
-        .creator-mark {
-            position: absolute;
-            bottom: 20px;
-            right: 20px;
-            color: #555;
-            font-size: 0.9rem;
-            font-weight: bold;
-            opacity: 0.8;
-        }
+        .creator-mark { position: absolute; bottom: 20px; right: 20px; color: #555; font-size: 0.9rem; font-weight: bold; opacity: 0.8; }
 
         /* 메인 앱 스타일 */
         header { background-color: var(--secondary); color: white; padding: 15px; text-align: center; font-size: 1.3rem; font-weight: bold; }
         #user-info { font-size: 0.9rem; margin-top: 8px; font-weight: normal; display: none; }
         .logout-btn { background: white; color: var(--secondary); border: none; padding: 4px 10px; border-radius: 5px; font-size: 0.8rem; cursor: pointer; font-weight: bold; margin-left: 10px; }
-        .score-board { display: flex; justify-content: space-between; align-items: center; background-color: #E8F5E9; padding: 15px 20px; border-bottom: 2px solid #A5D6A7; }
-        .stars { color: #FFC107; font-size: 1.5rem; letter-spacing: 2px; }
-        .score { font-weight: bold; font-size: 1.1rem; color: var(--secondary); }
+        
+        /* 탭 메뉴 (대시보드 추가) */
         .nav-tabs { display: flex; background-color: white; border-bottom: 2px solid #eee; overflow-x: auto; }
-        .tab { padding: 12px 10px; flex: 1; text-align: center; cursor: pointer; font-weight: bold; color: #777; font-size: 0.9rem; white-space: nowrap; }
+        .tab { padding: 12px 5px; flex: 1; text-align: center; cursor: pointer; font-weight: bold; color: #777; font-size: 0.85rem; white-space: nowrap; }
         .tab.active { color: var(--secondary); border-bottom: 3px solid var(--secondary); }
         .section { display: none; padding: 20px; padding-bottom: 60px; }
         .section.active { display: block; }
+        
+        /* 대시보드 전용 CSS */
+        .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 25px; }
+        .dash-box { background: #E8F5E9; padding: 15px 10px; border-radius: 10px; text-align: center; border: 1px solid #A5D6A7; font-size: 0.9rem; color: #555;}
+        .dash-box span { font-size: 1.6rem; font-weight: bold; color: var(--secondary); display: block; margin-top: 5px; }
+        .dash-title { color: var(--secondary); border-bottom: 2px solid var(--secondary); padding-bottom: 5px; margin-bottom: 15px; font-size: 1.2rem; display: flex; justify-content: space-between;}
+        .wrong-list-container { background: #fafafa; border: 1px solid #ddd; border-radius: 10px; padding: 15px; max-height: 250px; overflow-y: auto; }
+        .wrong-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #ccc; font-size: 1rem;}
+        .wrong-item:last-child { border-bottom: none; }
+        .wrong-en { font-weight: bold; color: #D32F2F; }
+        .wrong-kr { color: #333; }
+
         h2 { color: var(--secondary); margin-top: 0; border-bottom: 2px dashed #A5D6A7; padding-bottom: 10px; }
         .btn { display: block; width: 100%; padding: 15px; background-color: var(--secondary); color: white; border: none; border-radius: 10px; font-size: 1.1rem; font-weight: bold; margin-top: 15px; cursor: pointer; transition: 0.2s; }
         .btn:hover { background-color: #388E3C; }
@@ -154,7 +103,6 @@
             <h1>VOCA</h1>
             <p>반드시 알아야 할<br>초등 필수 영단어</p>
         </div>
-        
         <div class="login-bottom">
             <div class="login-guide">Google로 간편하게 시작하기</div>
             <button class="modern-google-btn" onclick="loginWithGoogle()">
@@ -162,7 +110,6 @@
                 <span style="font-weight: normal;">Google로</span> <span style="font-weight: bold;">계속하기</span>
             </button>
         </div>
-        
         <div class="creator-mark">제작자: 석현쌤</div>
     </div>
 
@@ -170,20 +117,31 @@
         영어 단어 마스터
         <div id="user-info"><span id="user-name"></span> 학생 <button class="logout-btn" onclick="logout()">로그아웃</button></div>
     </header>
-    
-    <div class="score-board">
-        <div class="stars" id="star-display">☆☆☆☆☆</div>
-        <div class="score">점수: <span id="score-display">0</span></div>
-    </div>
 
     <div class="nav-tabs">
-        <div class="tab active" onclick="switchTab('learning')">1. 학습</div>
+        <div class="tab active" onclick="switchTab('dashboard')">대시보드</div>
+        <div class="tab" onclick="switchTab('learning')">1. 학습</div>
         <div class="tab" onclick="switchTab('quiz')">2. 점검</div>
         <div class="tab" onclick="switchTab('review')">3. 복습</div>
         <div class="tab" onclick="switchTab('writing')">4. 작문</div>
     </div>
 
-    <div id="learning-section" class="section active">
+    <div id="dashboard-section" class="section active">
+        <div class="dash-title">내 학습 현황 <span>🏆</span></div>
+        <div class="dash-grid">
+            <div class="dash-box">오늘 획득 점수<br><span id="dash-today-score">0</span></div>
+            <div class="dash-box">오늘 학습 단어<br><span id="dash-today-words">0</span></div>
+            <div class="dash-box">누적 획득 점수<br><span id="dash-total-score">0</span></div>
+            <div class="dash-box">총 학습 단어<br><span id="dash-total-words">0</span></div>
+        </div>
+        
+        <div class="dash-title">나의 오답 노트 <span>📝</span></div>
+        <div class="wrong-list-container" id="dash-wrong-list">
+            </div>
+        <button class="btn" onclick="switchTab('learning')">오늘의 학습 시작하기</button>
+    </div>
+
+    <div id="learning-section" class="section">
         <h2>단어 학습</h2>
         <select id="day-select" class="day-selector" onchange="loadDayWords()"></select>
         <div id="word-list"></div>
@@ -236,14 +194,20 @@
     const provider = new GoogleAuthProvider();
 
     let currentUser = null;
-    let userData = { score: 0, wrongWords: [], currentDay: 1 };
+    let userData = { 
+        score: 0, 
+        wrongWords: [], 
+        currentDay: 1,
+        todayScore: 0,
+        lastLoginDate: "",
+        todayLearnedWords: 0
+    };
     let startTime = null;
     let quizList = [];
     let currentQIndex = 0;
 
-    // 🔥 원장님 맞춤형 36일치 완벽 DB (1개도 빠짐없이, 부족한 날은 추가 반영)
+    // 36일치 DB (100% 반영)
     const wordDB = {
-        // [Part 1]
         1: [{en:"afternoon",phonetics:"[ˌæftərˈnuːn]",krPronounce:"애프터눈",kr:"오후"},{en:"bag",phonetics:"[bæɡ]",krPronounce:"백",kr:"가방"},{en:"evening",phonetics:"[ˈiːvnɪŋ]",krPronounce:"이브닝",kr:"저녁"},{en:"everyone",phonetics:"[ˈevriwʌn]",krPronounce:"에브리원",kr:"모든 사람"},{en:"friend",phonetics:"[frend]",krPronounce:"프렌드",kr:"친구"},{en:"meet",phonetics:"[miːt]",krPronounce:"미트",kr:"만나다"},{en:"morning",phonetics:"[ˈmɔːrnɪŋ]",krPronounce:"모닝",kr:"아침"},{en:"name",phonetics:"[neɪm]",krPronounce:"네임",kr:"이름"},{en:"new",phonetics:"[nuː]",krPronounce:"뉴",kr:"새로운"},{en:"night",phonetics:"[naɪt]",krPronounce:"나이트",kr:"밤"},{en:"to",phonetics:"[tuː]",krPronounce:"투",kr:"~에게"},{en:"we",phonetics:"[wiː]",krPronounce:"위",kr:"우리는"}],
         2: [{en:"again",phonetics:"[əˈɡen]",krPronounce:"어겐",kr:"다시"},{en:"angry",phonetics:"[ˈæŋɡri]",krPronounce:"앵그리",kr:"화난"},{en:"happy",phonetics:"[ˈhæpi]",krPronounce:"해피",kr:"행복한"},{en:"sad",phonetics:"[sæd]",krPronounce:"새드",kr:"슬픈"},{en:"sleepy",phonetics:"[ˈsliːpi]",krPronounce:"슬리피",kr:"졸린"},{en:"some",phonetics:"[sʌm]",krPronounce:"썸",kr:"약간의"},{en:"thirsty",phonetics:"[ˈθɜːrsti]",krPronounce:"떨스티",kr:"목마른"},{en:"tired",phonetics:"[ˈtaɪərd]",krPronounce:"타이어드",kr:"피곤한"},{en:"try",phonetics:"[traɪ]",krPronounce:"트라이",kr:"시도하다"},{en:"water",phonetics:"[ˈwɔːtər]",krPronounce:"워터",kr:"물"}],
         3: [{en:"careful",phonetics:"[ˈkerfl]",krPronounce:"케어풀",kr:"조심하는"},{en:"drink",phonetics:"[drɪŋk]",krPronounce:"드링크",kr:"마시다"},{en:"eat",phonetics:"[iːt]",krPronounce:"이트",kr:"먹다"},{en:"enter",phonetics:"[ˈentər]",krPronounce:"엔터",kr:"들어가다"},{en:"house",phonetics:"[haʊs]",krPronounce:"하우스",kr:"집"},{en:"kick",phonetics:"[kɪk]",krPronounce:"킥",kr:"차다"},{en:"line",phonetics:"[laɪn]",krPronounce:"라인",kr:"선, 줄"},{en:"love",phonetics:"[lʌv]",krPronounce:"러브",kr:"사랑하다"},{en:"over",phonetics:"[ˈoʊvər]",krPronounce:"오버",kr:"넘어서"},{en:"push",phonetics:"[pʊʃ]",krPronounce:"푸쉬",kr:"밀다"},{en:"talk",phonetics:"[tɔːk]",krPronounce:"토크",kr:"말하다"},{en:"welcome",phonetics:"[ˈwelkəm]",krPronounce:"웰컴",kr:"환영하다"}],
@@ -256,8 +220,6 @@
         10: [{en:"breakfast",phonetics:"[ˈbrekfəst]",krPronounce:"브렉퍼스트",kr:"아침식사"},{en:"dinner",phonetics:"[ˈdɪnər]",krPronounce:"디너",kr:"저녁식사"},{en:"eleven",phonetics:"[ɪˈlevn]",krPronounce:"일레븐",kr:"십일(11)"},{en:"fun",phonetics:"[fʌn]",krPronounce:"펀",kr:"재미"},{en:"movie",phonetics:"[ˈmuːvi]",krPronounce:"무비",kr:"영화"},{en:"music",phonetics:"[ˈmjuːzɪk]",krPronounce:"뮤직",kr:"음악"},{en:"school",phonetics:"[skuːl]",krPronounce:"스쿨",kr:"학교"},{en:"thirty",phonetics:"[ˈθɜːrti]",krPronounce:"썰티",kr:"삼십(30)"},{en:"time",phonetics:"[taɪm]",krPronounce:"타임",kr:"시간"},{en:"twelve",phonetics:"[twelv]",krPronounce:"트웰브",kr:"십이(12)"},{en:"twenty",phonetics:"[ˈtwenti]",krPronounce:"트웬티",kr:"이십(20)"}],
         11: [{en:"cookie",phonetics:"[ˈkʊki]",krPronounce:"쿠키",kr:"쿠키"},{en:"draw",phonetics:"[drɔː]",krPronounce:"드로우",kr:"그리다"},{en:"homework",phonetics:"[ˈhoʊmwɜːrk]",krPronounce:"홈워크",kr:"숙제"},{en:"make",phonetics:"[meɪk]",krPronounce:"메이크",kr:"만들다"},{en:"picture",phonetics:"[ˈpɪktʃər]",krPronounce:"픽쳐",kr:"그림/사진"},{en:"read",phonetics:"[riːd]",krPronounce:"리드",kr:"읽다"},{en:"smell",phonetics:"[smel]",krPronounce:"스멜",kr:"냄새를 맡다"},{en:"sure",phonetics:"[ʃʊr]",krPronounce:"슈어",kr:"확신하는"},{en:"paint",phonetics:"[peɪnt]",krPronounce:"페인트",kr:"그리다/칠하다"},{en:"color",phonetics:"[ˈkʌlər]",krPronounce:"컬러",kr:"색깔"}],
         12: [{en:"cool",phonetics:"[kuːl]",krPronounce:"쿨",kr:"멋진/시원한"},{en:"doctor",phonetics:"[ˈdɑːktər]",krPronounce:"닥터",kr:"의사"},{en:"model",phonetics:"[ˈmɑːdl]",krPronounce:"마들",kr:"모델"},{en:"nurse",phonetics:"[nɜːrs]",krPronounce:"널스",kr:"간호사"},{en:"painter",phonetics:"[ˈpeɪntər]",krPronounce:"페인터",kr:"화가"},{en:"pilot",phonetics:"[ˈpaɪlət]",krPronounce:"파일럿",kr:"조종사"},{en:"teacher",phonetics:"[ˈtiːtʃər]",krPronounce:"티쳐",kr:"선생님"},{en:"uncle",phonetics:"[ˈʌŋkl]",krPronounce:"엉클",kr:"삼촌"},{en:"writer",phonetics:"[ˈraɪtər]",krPronounce:"라이터",kr:"작가"},{en:"singer",phonetics:"[ˈsɪŋər]",krPronounce:"싱어",kr:"가수"}],
-        
-        // [Part 2]
         13: [{en:"about",phonetics:"[əˈbaʊt]",krPronounce:"어바웃",kr:"~에 대하여"},{en:"beautiful",phonetics:"[ˈbjuːtɪfl]",krPronounce:"뷰티풀",kr:"아름다운"},{en:"country",phonetics:"[ˈkʌntri]",krPronounce:"컨트리",kr:"나라"},{en:"cousin",phonetics:"[ˈkʌzn]",krPronounce:"커즌",kr:"사촌"},{en:"from",phonetics:"[frəm]",krPronounce:"프롬",kr:"~로부터"},{en:"guy",phonetics:"[ɡaɪ]",krPronounce:"가이",kr:"남자/녀석"},{en:"ride",phonetics:"[raɪd]",krPronounce:"라이드",kr:"타다"},{en:"team",phonetics:"[tiːm]",krPronounce:"팀",kr:"팀"},{en:"together",phonetics:"[təˈɡeðər]",krPronounce:"투게더",kr:"함께"},{en:"well",phonetics:"[wel]",krPronounce:"웰",kr:"잘"}],
         14: [{en:"album",phonetics:"[ˈælbəm]",krPronounce:"앨범",kr:"앨범"},{en:"button",phonetics:"[ˈbʌtn]",krPronounce:"버튼",kr:"버튼"},{en:"collect",phonetics:"[kəˈlekt]",krPronounce:"콜렉트",kr:"모으다"},{en:"cut",phonetics:"[kʌt]",krPronounce:"컷",kr:"자르다"},{en:"fork",phonetics:"[fɔːrk]",krPronounce:"포크",kr:"포크"},{en:"kitchen",phonetics:"[ˈkɪtʃɪn]",krPronounce:"키친",kr:"부엌"},{en:"late",phonetics:"[leɪt]",krPronounce:"레이트",kr:"늦은"},{en:"map",phonetics:"[mæp]",krPronounce:"맵",kr:"지도"},{en:"scissors",phonetics:"[ˈsɪzərz]",krPronounce:"씨저스",kr:"가위"},{en:"spoon",phonetics:"[spuːn]",krPronounce:"스푼",kr:"숟가락"},{en:"they",phonetics:"[ðeɪ]",krPronounce:"데이",kr:"그들은"}],
         15: [{en:"along",phonetics:"[əˈlɔːŋ]",krPronounce:"얼롱",kr:"~을 따라"},{en:"animal",phonetics:"[ˈænɪml]",krPronounce:"애니멀",kr:"동물"},{en:"borrow",phonetics:"[ˈbɑːroʊ]",krPronounce:"바로우",kr:"빌리다"},{en:"bring",phonetics:"[brɪŋ]",krPronounce:"브링",kr:"가져오다"},{en:"energy",phonetics:"[ˈenərdʒi]",krPronounce:"에너지",kr:"에너지"},{en:"grow",phonetics:"[ɡroʊ]",krPronounce:"그로우",kr:"자라다"},{en:"just",phonetics:"[dʒʌst]",krPronounce:"저스트",kr:"단지"},{en:"lake",phonetics:"[leɪk]",krPronounce:"레이크",kr:"호수"},{en:"piano",phonetics:"[piˈænoʊ]",krPronounce:"피아노",kr:"피아노"},{en:"problem",phonetics:"[ˈprɑːbləm]",krPronounce:"프라블럼",kr:"문제"},{en:"see",phonetics:"[siː]",krPronounce:"씨",kr:"보다"},{en:"star",phonetics:"[stɑːr]",krPronounce:"스타",kr:"별"},{en:"vegetable",phonetics:"[ˈvedʒtəbl]",krPronounce:"베지터블",kr:"채소"},{en:"walk",phonetics:"[wɔːk]",krPronounce:"워크",kr:"걷다"}],
@@ -270,7 +232,7 @@
         22: [{en:"bake",phonetics:"[beɪk]",krPronounce:"베이크",kr:"굽다"},{en:"early",phonetics:"[ˈɜːrli]",krPronounce:"얼리",kr:"일찍"},{en:"fresh",phonetics:"[freʃ]",krPronounce:"프레시",kr:"신선한"},{en:"get",phonetics:"[ɡet]",krPronounce:"겟",kr:"얻다"},{en:"home",phonetics:"[hoʊm]",krPronounce:"홈",kr:"집"},{en:"hour",phonetics:"[aʊr]",krPronounce:"아워",kr:"시간"},{en:"job",phonetics:"[dʒɑːb]",krPronounce:"잡",kr:"직업"},{en:"practice",phonetics:"[ˈpræktɪs]",krPronounce:"프랙티스",kr:"연습하다"},{en:"really",phonetics:"[ˈriːəli]",krPronounce:"리얼리",kr:"정말"},{en:"study",phonetics:"[ˈstʌdi]",krPronounce:"스터디",kr:"공부하다"},{en:"tonight",phonetics:"[təˈnaɪt]",krPronounce:"투나잇",kr:"오늘밤"}],
         23: [{en:"difficult",phonetics:"[ˈdɪfɪkəlt]",krPronounce:"디피컬트",kr:"어려운"},{en:"drone",phonetics:"[droʊn]",krPronounce:"드론",kr:"드론"},{en:"favorite",phonetics:"[ˈfeɪvərɪt]",krPronounce:"페이버릿",kr:"가장 좋아하는"},{en:"food",phonetics:"[fuːd]",krPronounce:"푸드",kr:"음식"},{en:"math",phonetics:"[mæθ]",krPronounce:"매스",kr:"수학"},{en:"speak",phonetics:"[spiːk]",krPronounce:"스피크",kr:"말하다"},{en:"subject",phonetics:"[ˈsʌbdʒɪkt]",krPronounce:"서브젝트",kr:"과목"},{en:"thing",phonetics:"[θɪŋ]",krPronounce:"띵",kr:"것/물건"},{en:"english",phonetics:"[ˈɪŋɡlɪʃ]",krPronounce:"잉글리시",kr:"영어"},{en:"history",phonetics:"[ˈhɪstri]",krPronounce:"히스토리",kr:"역사"}],
         24: [{en:"act",phonetics:"[ækt]",krPronounce:"액트",kr:"행동하다"},{en:"character",phonetics:"[ˈkærəktər]",krPronounce:"캐릭터",kr:"등장인물"},{en:"design",phonetics:"[dɪˈzaɪn]",krPronounce:"디자인",kr:"디자인하다"},{en:"dream",phonetics:"[driːm]",krPronounce:"드림",kr:"꿈"},{en:"future",phonetics:"[ˈfjuːtʃər]",krPronounce:"퓨쳐",kr:"미래"},{en:"listen",phonetics:"[ˈlɪsn]",krPronounce:"리슨",kr:"듣다"},{en:"people",phonetics:"[ˈpiːpl]",krPronounce:"피플",kr:"사람들"},{en:"place",phonetics:"[pleɪs]",krPronounce:"플레이스",kr:"장소"},{en:"story",phonetics:"[ˈstɔːri]",krPronounce:"스토리",kr:"이야기"},{en:"train",phonetics:"[treɪn]",krPronounce:"트레인",kr:"기차"},{en:"travel",phonetics:"[ˈtrævl]",krPronounce:"트래블",kr:"여행하다"},{en:"video",phonetics:"[ˈvɪdioʊ]",krPronounce:"비디오",kr:"비디오"}],
-
+        
         // [Part 3]
         25: [{en:"club",phonetics:"[klʌb]",krPronounce:"클럽",kr:"동아리"},{en:"drum",phonetics:"[drʌm]",krPronounce:"드럼",kr:"드럼"},{en:"first",phonetics:"[fɜːrst]",krPronounce:"퍼스트",kr:"첫번째의"},{en:"grade",phonetics:"[ɡreɪd]",krPronounce:"그레이드",kr:"학년/성적"},{en:"guitar",phonetics:"[ɡɪˈtɑːr]",krPronounce:"기타",kr:"기타"},{en:"hard",phonetics:"[hɑːrd]",krPronounce:"하드",kr:"열심히/어려운"},{en:"luck",phonetics:"[lʌk]",krPronounce:"럭",kr:"운"},{en:"second",phonetics:"[ˈsekənd]",krPronounce:"세컨드",kr:"두번째의"},{en:"show",phonetics:"[ʃoʊ]",krPronounce:"쇼",kr:"보여주다"},{en:"ski",phonetics:"[skiː]",krPronounce:"스키",kr:"스키"},{en:"song",phonetics:"[sɔːŋ]",krPronounce:"송",kr:"노래"},{en:"spell",phonetics:"[spel]",krPronounce:"스펠",kr:"철자를 말하다"},{en:"third",phonetics:"[θɜːrd]",krPronounce:"써드",kr:"세번째의"},{en:"wear",phonetics:"[wer]",krPronounce:"웨어",kr:"입다"}],
         26: [{en:"also",phonetics:"[ˈɔːlsoʊ]",krPronounce:"올쏘",kr:"또한"},{en:"bright",phonetics:"[braɪt]",krPronounce:"브라이트",kr:"밝은"},{en:"card",phonetics:"[kɑːrd]",krPronounce:"카드",kr:"카드"},{en:"clear",phonetics:"[klɪr]",krPronounce:"클리어",kr:"맑은/명확한"},{en:"cold",phonetics:"[koʊld]",krPronounce:"콜드",kr:"추운"},{en:"fall",phonetics:"[fɔːl]",krPronounce:"폴",kr:"가을/떨어지다"},{en:"field",phonetics:"[fiːld]",krPronounce:"필드",kr:"들판"},{en:"little",phonetics:"[ˈlɪtl]",krPronounce:"리틀",kr:"작은"},{en:"river",phonetics:"[ˈrɪvər]",krPronounce:"리버",kr:"강"},{en:"season",phonetics:"[ˈsiːzn]",krPronounce:"시즌",kr:"계절"},{en:"sky",phonetics:"[skaɪ]",krPronounce:"스카이",kr:"하늘"},{en:"spring",phonetics:"[sprɪŋ]",krPronounce:"스프링",kr:"봄"},{en:"trip",phonetics:"[trɪp]",krPronounce:"트립",kr:"여행"},{en:"warm",phonetics:"[wɔːrm]",krPronounce:"웜",kr:"따뜻한"},{en:"winter",phonetics:"[ˈwɪntər]",krPronounce:"윈터",kr:"겨울"}],
@@ -291,7 +253,6 @@
         { sentence: "I go to _____ every morning.", answer: "school", options: ["pencil", "school", "banana", "important"] }
     ];
 
-    // 🔥 36일치 파트별 메뉴 자동 생성 (Part 1, 2, 3 분할 완벽 적용)
     const daySelect = document.getElementById('day-select');
     for(let i = 1; i <= 36; i++) {
         let part = i <= 12 ? 1 : (i <= 24 ? 2 : 3); 
@@ -310,12 +271,20 @@
             
             if (docSnap.exists()) {
                 userData = docSnap.data();
+                // 🌟 오늘 날짜 체크 로직 (오늘 점수 및 학습 단어 리셋)
+                const todayStr = new Date().toDateString();
+                if(userData.lastLoginDate !== todayStr) {
+                    userData.todayScore = 0;
+                    userData.todayLearnedWords = 0;
+                    userData.lastLoginDate = todayStr;
+                }
             } else {
+                userData.lastLoginDate = new Date().toDateString();
                 await setDoc(docRef, userData);
             }
             
             daySelect.value = userData.currentDay || 1;
-            updateScoreBoard();
+            updateDashboard(); // 대시보드 업데이트
             loadDayWords();
         } else {
             currentUser = null;
@@ -326,7 +295,7 @@
 
     async function saveData() {
         if(currentUser) await setDoc(doc(db, "users", currentUser.uid), userData);
-        updateScoreBoard();
+        updateDashboard();
     }
 
     window.loginWithGoogle = () => { signInWithPopup(auth, provider); };
@@ -339,18 +308,48 @@
         document.getElementById(`${tabId}-section`).classList.add('active');
     };
 
-    window.addScore = (points) => {
-        userData.score += points;
-        if (userData.score < 0) userData.score = 0; 
-        saveData();
-    };
+    // 🌟 대시보드 렌더링 함수
+    window.updateDashboard = () => {
+        document.getElementById('dash-today-score').innerText = userData.todayScore || 0;
+        document.getElementById('dash-today-words').innerText = userData.todayLearnedWords || 0;
+        document.getElementById('dash-total-score').innerText = userData.score || 0;
+        
+        // 총 학습 단어 계산 (현재 Day 기준)
+        let totalWords = 0;
+        for(let i = 1; i < (userData.currentDay || 1); i++) {
+            if(wordDB[i]) totalWords += wordDB[i].length;
+        }
+        document.getElementById('dash-total-words').innerText = totalWords;
 
-    window.updateScoreBoard = () => {
-        document.getElementById('score-display').innerText = userData.score;
-        const starCount = Math.min(5, Math.floor(userData.score / 200));
+        // 상단 점수판 동기화
+        document.getElementById('score-display').innerText = userData.score || 0;
+        const starCount = Math.min(5, Math.floor((userData.score || 0) / 200));
         let starString = "";
         for (let i = 0; i < 5; i++) starString += (i < starCount) ? "★" : "☆";
         document.getElementById('star-display').innerText = starString;
+
+        // 오답 노트 렌더링
+        const wrongListContainer = document.getElementById('dash-wrong-list');
+        wrongListContainer.innerHTML = '';
+        if(!userData.wrongWords || userData.wrongWords.length === 0) {
+            wrongListContainer.innerHTML = '<p style="text-align:center; color:#888; padding:20px;">아직 틀린 단어가 없습니다. 훌륭해요!</p>';
+        } else {
+            userData.wrongWords.forEach(w => {
+                wrongListContainer.innerHTML += `
+                    <div class="wrong-item">
+                        <span class="wrong-en">${w.en}</span>
+                        <span class="wrong-kr">${w.kr}</span>
+                    </div>
+                `;
+            });
+        }
+    };
+
+    window.addScore = (points) => {
+        userData.score = (userData.score || 0) + points;
+        if(points > 0) userData.todayScore = (userData.todayScore || 0) + points;
+        if (userData.score < 0) userData.score = 0; 
+        saveData();
     };
 
     window.playAudio = (text) => {
@@ -384,15 +383,21 @@
         document.getElementById('time-display').innerText = "";
     };
 
+    // 🌟 학습 완료 시 동작 변경 (대시보드로 이동)
     window.completeLearning = () => {
+        const day = userData.currentDay;
+        const wordsCount = wordDB[day] ? wordDB[day].length : 0;
+        
         const endTime = new Date();
         const timeDiff = Math.floor((endTime - startTime) / 1000);
         const min = Math.floor(timeDiff / 60);
         const sec = timeDiff % 60;
         
+        userData.todayLearnedWords = (userData.todayLearnedWords || 0) + wordsCount;
         window.addScore(10);
-        document.getElementById('time-display').innerText = `소요 시간: ${min}분 ${sec}초 (10점 획득!)`;
-        setTimeout(() => { alert("학습 점검 퀴즈로 넘어갑니다."); switchTab('quiz'); }, 1500);
+        
+        alert(`학습 완료! (소요 시간: ${min}분 ${sec}초) 10점을 획득했습니다.\n대시보드로 이동하여 현황을 확인하세요.`);
+        switchTab('dashboard'); // 대시보드로 복귀
     };
 
     window.startDailyQuiz = () => {
@@ -428,11 +433,12 @@
         renderQuiz('review-content');
     };
 
+    // 🌟 퀴즈 완료 시 대시보드로 이동
     function renderQuiz(containerId) {
         if (currentQIndex >= quizList.length) {
             document.getElementById(containerId).innerHTML = `
                 <h3>퀴즈 완료! 모두 풀었습니다.</h3>
-                <button class="btn" onclick="switchTab('learning')">학습으로 돌아가기</button>
+                <button class="btn" onclick="switchTab('dashboard')">대시보드로 돌아가기</button>
             `;
             return;
         }
@@ -510,11 +516,12 @@
         renderWriting();
     };
 
+    // 🌟 작문 완료 시 대시보드로 이동
     function renderWriting() {
         if (currentQIndex >= quizList.length) {
             document.getElementById('writing-content').innerHTML = `
                 <h3>작문 퀴즈 완료!</h3>
-                <button class="btn" onclick="switchTab('learning')">처음으로</button>
+                <button class="btn" onclick="switchTab('dashboard')">대시보드로 돌아가기</button>
             `;
             return;
         }
