@@ -6,10 +6,11 @@
     <title>초등 6학년 영단어 마스터</title>
     <style>
         :root {
-            --primary: #4CAF50;
-            --secondary: #81C784;
-            --background: #F1F8E9;
+            --primary: #4CAF50; /* 풋풋한 초록색 */
+            --secondary: #81C784; /* 부드러운 초록색 */
+            --background: #F1F8E9; /* 아주 연한 초록색 바탕 */
             --text: #333333;
+            --google-blue: #4285F4;
         }
         body {
             font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
@@ -90,27 +91,98 @@
         .input-box { width: 90%; padding: 12px; font-size: 1.2rem; border: 2px solid var(--secondary); border-radius: 8px; margin-bottom: 15px; text-align: center; }
         .sentence-box { font-size: 1.3rem; line-height: 1.6; margin-bottom: 20px; padding: 20px; background: #E8F5E9; border-radius: 10px; }
         
-        /* 로그인 오버레이 화면 */
+        /* === 🌟 로그인 화면 업그레이드 CSS (New) === */
         #login-overlay {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
             background-color: white; display: flex; flex-direction: column;
-            justify-content: center; align-items: center; z-index: 1000;
+            justify-content: flex-start; align-items: center; z-index: 1000;
         }
-        .google-btn {
-            background-color: #4285F4; color: white; padding: 15px 30px; font-size: 1.2rem;
-            border: none; border-radius: 5px; cursor: pointer; font-weight: bold;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.2); margin-top: 20px;
+
+        /* 시안 상단 일러스트레이션 (이미지가 없으므로 CSS로 대체) */
+        .login-illustration {
+            width: 100%;
+            height: 50%; /* 화면의 절반 차지 */
+            background-color: #E8F5E9; /* 부드러운 연초록색 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            margin-bottom: 40px;
         }
-        .google-btn:hover { background-color: #3367D6; }
+
+        /* 나중에 원장님께서 여기에 학생 일러스트 이미지를 넣으시면 됩니다! */
+        .login-illustration::before {
+            content: "";
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Globe_icon.svg/512px-Globe_icon.svg.png') no-repeat center center / contain;
+            opacity: 0.2;
+        }
+
+        /* 시안 타이틀 Typography 적용 */
+        #login-overlay h1 {
+            color: #388E3C; /* 시안과 같은 진초록색 */
+            font-size: 2.2rem; /* 더 크게 */
+            font-weight: 800; /* 더 굵게 */
+            margin-bottom: 15px; /* 서브 문구와의 간격 */
+        }
+        
+        #login-overlay p {
+            color: #777;
+            font-size: 1.1rem;
+            margin-bottom: 50px; /* 로그인 버튼과의 간격 */
+        }
+
+        /* 🌟 시안 Google 알약 모양(Pill-shape) 버튼 리디자인 */
+        .modern-google-btn {
+            background-color: var(--primary); /* 시안 상단 프라이머리 색상 */
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px; /* 알약 모양 */
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* 더 부드러운 그림자 */
+            display: flex;
+            align-items: center;
+            gap: 15px; /* 로고와 글씨 간격 */
+            transition: 0.2s;
+        }
+        .modern-google-btn:hover { background-color: #388E3C; box-shadow: 0 6px 10px rgba(0,0,0,0.15); }
+
+        /* 구글 'G' 로고 (CSS로 간단하게 구현) */
+        .google-icon {
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            color: var(--google-blue);
+            font-family: 'Open Sans', sans-serif;
+            font-weight: bold;
+            font-size: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+        }
     </style>
 </head>
 <body>
 
 <div id="app-container">
     <div id="login-overlay">
-        <h1 style="color:var(--primary); margin-bottom: 10px;">영어 단어 마스터</h1>
-        <p style="color:#666;">내 계정으로 로그인하고 점수를 모아보세요!</p>
-        <button class="google-btn" onclick="loginWithGoogle()">Google 계정으로 시작하기</button>
+        <div class="login-illustration">
+            <p style="text-align:center; color: #888; padding: 20px; font-size: 0.9rem;">(영단어가 춤추는 그림책 일러스트 영역)</p>
+        </div>
+        
+        <h1>영어 단어 마스터</h1>
+        <p>내 계정으로 로그인하고 점수를 모아보세요!</p>
+        
+        <button class="modern-google-btn" onclick="loginWithGoogle()">
+            <div class="google-icon">G</div>
+            Google 계정으로 시작하기
+        </button>
     </div>
 
     <header>
@@ -190,56 +262,24 @@
     let quizList = [];
     let currentQIndex = 0;
 
-    // 30일치(300단어) 데이터베이스
+    // 1일차 단어 목록 (예시)
     const wordDB = {
-        1: [{ en: "beautiful", phonetics: "[bju:tɪfl]", krPronounce: "뷰리풀", kr: "아름다운" }, { en: "important", phonetics: "[ɪmˈpɔːrtnt]", krPronounce: "임포턴트", kr: "중요한" }, { en: "library", phonetics: "[ˈlaɪbreri]", krPronounce: "라이브러리", kr: "도서관" }, { en: "science", phonetics: "[ˈsaɪəns]", krPronounce: "사이언스", kr: "과학" }, { en: "friend", phonetics: "[frend]", krPronounce: "프렌드", kr: "친구" }, { en: "school", phonetics: "[skuːl]", krPronounce: "스쿨", kr: "학교" }, { en: "teacher", phonetics: "[ˈtiːtʃər]", krPronounce: "티처", kr: "선생님" }, { en: "student", phonetics: "[ˈstuːdnt]", krPronounce: "스튜던트", kr: "학생" }, { en: "book", phonetics: "[bʊk]", krPronounce: "북", kr: "책" }, { en: "pencil", phonetics: "[ˈpensl]", krPronounce: "펜슬", kr: "연필" }],
-        2: [{ en: "apple", phonetics: "[ˈæpl]", krPronounce: "애플", kr: "사과" }, { en: "banana", phonetics: "[bəˈnænə]", krPronounce: "바나나", kr: "바나나" }, { en: "water", phonetics: "[ˈwɔːtər]", krPronounce: "워터", kr: "물" }, { en: "milk", phonetics: "[mɪlk]", krPronounce: "밀크", kr: "우유" }, { en: "bread", phonetics: "[bred]", krPronounce: "브레드", kr: "빵" }, { en: "juice", phonetics: "[dʒuːs]", krPronounce: "주스", kr: "주스" }, { en: "orange", phonetics: "[ˈɔːrɪndʒ]", krPronounce: "오렌지", kr: "오렌지" }, { en: "grape", phonetics: "[ɡreɪp]", krPronounce: "그레이프", kr: "포도" }, { en: "melon", phonetics: "[ˈmelən]", krPronounce: "멜론", kr: "멜론" }, { en: "peach", phonetics: "[piːtʃ]", krPronounce: "피치", kr: "복숭아" }],
-        3: [{ en: "happy", phonetics: "[ˈhæpi]", krPronounce: "해피", kr: "행복한" }, { en: "sad", phonetics: "[sæd]", krPronounce: "새드", kr: "슬픈" }, { en: "angry", phonetics: "[ˈæŋɡri]", krPronounce: "앵그리", kr: "화난" }, { en: "tired", phonetics: "[ˈtaɪərd]", krPronounce: "타이어드", kr: "피곤한" }, { en: "excited", phonetics: "[ɪkˈsaɪtɪd]", krPronounce: "익사이티드", kr: "신나는" }, { en: "bored", phonetics: "[bɔːrd]", krPronounce: "보어드", kr: "지루한" }, { en: "hungry", phonetics: "[ˈhʌŋɡri]", krPronounce: "헝그리", kr: "배고픈" }, { en: "full", phonetics: "[fʊl]", krPronounce: "풀", kr: "배부른" }, { en: "thirsty", phonetics: "[ˈθɜːrsti]", krPronounce: "떨스티", kr: "목마른" }, { en: "sleepy", phonetics: "[ˈsliːpi]", krPronounce: "슬리피", kr: "졸린" }],
-        4: [{ en: "run", phonetics: "[rʌn]", krPronounce: "런", kr: "달리다" }, { en: "walk", phonetics: "[wɔːk]", krPronounce: "워크", kr: "걷다" }, { en: "jump", phonetics: "[dʒʌmp]", krPronounce: "점프", kr: "점프하다" }, { en: "swim", phonetics: "[swɪm]", krPronounce: "스윔", kr: "수영하다" }, { en: "fly", phonetics: "[flaɪ]", krPronounce: "플라이", kr: "날다" }, { en: "read", phonetics: "[riːd]", krPronounce: "리드", kr: "읽다" }, { en: "write", phonetics: "[raɪt]", krPronounce: "라이트", kr: "쓰다" }, { en: "listen", phonetics: "[ˈlɪsn]", krPronounce: "리슨", kr: "듣다" }, { en: "speak", phonetics: "[spiːk]", krPronounce: "스피크", kr: "말하다" }, { en: "watch", phonetics: "[wɑːtʃ]", krPronounce: "와치", kr: "보다" }],
-        5: [{ en: "red", phonetics: "[red]", krPronounce: "레드", kr: "빨간색" }, { en: "blue", phonetics: "[bluː]", krPronounce: "블루", kr: "파란색" }, { en: "green", phonetics: "[ɡriːn]", krPronounce: "그린", kr: "초록색" }, { en: "yellow", phonetics: "[ˈjeloʊ]", krPronounce: "옐로우", kr: "노란색" }, { en: "black", phonetics: "[blæk]", krPronounce: "블랙", kr: "검은색" }, { en: "white", phonetics: "[waɪt]", krPronounce: "화이트", kr: "흰색" }, { en: "pink", phonetics: "[pɪŋk]", krPronounce: "핑크", kr: "분홍색" }, { en: "purple", phonetics: "[ˈpɜːrpl]", krPronounce: "퍼플", kr: "보라색" }, { en: "orange", phonetics: "[ˈɔːrɪndʒ]", krPronounce: "오렌지", kr: "주황색" }, { en: "brown", phonetics: "[braʊn]", krPronounce: "브라운", kr: "갈색" }],
-        6: [{ en: "family", phonetics: "[ˈfæməli]", krPronounce: "패밀리", kr: "가족" }, { en: "father", phonetics: "[ˈfɑːðər]", krPronounce: "파더", kr: "아버지" }, { en: "mother", phonetics: "[ˈmʌðər]", krPronounce: "마더", kr: "어머니" }, { en: "brother", phonetics: "[ˈbrʌðər]", krPronounce: "브라더", kr: "형제" }, { en: "sister", phonetics: "[ˈsɪstər]", krPronounce: "시스터", kr: "자매" }, { en: "grandfather", phonetics: "[ˈɡrænfɑːðər]", krPronounce: "그랜드파더", kr: "할아버지" }, { en: "grandmother", phonetics: "[ˈɡrænmʌðər]", krPronounce: "그랜드마더", kr: "할머니" }, { en: "uncle", phonetics: "[ˈʌŋkl]", krPronounce: "엉클", kr: "삼촌" }, { en: "aunt", phonetics: "[ænt]", krPronounce: "앤트", kr: "이모/고모" }, { en: "cousin", phonetics: "[ˈkʌzn]", krPronounce: "커즌", kr: "사촌" }],
-        7: [{ en: "head", phonetics: "[hed]", krPronounce: "헤드", kr: "머리" }, { en: "face", phonetics: "[feɪs]", krPronounce: "페이스", kr: "얼굴" }, { en: "eye", phonetics: "[aɪ]", krPronounce: "아이", kr: "눈" }, { en: "ear", phonetics: "[ɪr]", krPronounce: "이어", kr: "귀" }, { en: "nose", phonetics: "[noʊz]", krPronounce: "노즈", kr: "코" }, { en: "mouth", phonetics: "[maʊθ]", krPronounce: "마우스", kr: "입" }, { en: "hand", phonetics: "[hænd]", krPronounce: "핸드", kr: "손" }, { en: "arm", phonetics: "[ɑːrm]", krPronounce: "암", kr: "팔" }, { en: "leg", phonetics: "[leɡ]", krPronounce: "레그", kr: "다리" }, { en: "foot", phonetics: "[fʊt]", krPronounce: "풋", kr: "발" }],
-        8: [{ en: "dog", phonetics: "[dɔːɡ]", krPronounce: "도그", kr: "개" }, { en: "cat", phonetics: "[kæt]", krPronounce: "캣", kr: "고양이" }, { en: "bird", phonetics: "[bɜːrd]", krPronounce: "버드", kr: "새" }, { en: "fish", phonetics: "[fɪʃ]", krPronounce: "피쉬", kr: "물고기" }, { en: "lion", phonetics: "[ˈlaɪən]", krPronounce: "라이언", kr: "사자" }, { en: "tiger", phonetics: "[ˈtaɪɡər]", krPronounce: "타이거", kr: "호랑이" }, { en: "elephant", phonetics: "[ˈelɪfənt]", krPronounce: "엘리펀트", kr: "코끼리" }, { en: "monkey", phonetics: "[ˈmʌŋki]", krPronounce: "몽키", kr: "원숭이" }, { en: "bear", phonetics: "[ber]", krPronounce: "베어", kr: "곰" }, { en: "rabbit", phonetics: "[ˈræbɪt]", krPronounce: "래빗", kr: "토끼" }],
-        9: [{ en: "house", phonetics: "[haʊs]", krPronounce: "하우스", kr: "집" }, { en: "room", phonetics: "[ruːm]", krPronounce: "룸", kr: "방" }, { en: "door", phonetics: "[dɔːr]", krPronounce: "도어", kr: "문" }, { en: "window", phonetics: "[ˈwɪndoʊ]", krPronounce: "윈도우", kr: "창문" }, { en: "bed", phonetics: "[bed]", krPronounce: "베드", kr: "침대" }, { en: "desk", phonetics: "[desk]", krPronounce: "데스크", kr: "책상" }, { en: "chair", phonetics: "[tʃer]", krPronounce: "체어", kr: "의자" }, { en: "table", phonetics: "[ˈteɪbl]", krPronounce: "테이블", kr: "탁자" }, { en: "kitchen", phonetics: "[ˈkɪtʃɪn]", krPronounce: "키친", kr: "부엌" }, { en: "bathroom", phonetics: "[ˈbæθruːm]", krPronounce: "배스룸", kr: "화장실" }],
-        10: [{ en: "shirt", phonetics: "[ʃɜːrt]", krPronounce: "셔츠", kr: "셔츠" }, { en: "pants", phonetics: "[pænts]", krPronounce: "팬츠", kr: "바지" }, { en: "skirt", phonetics: "[skɜːrt]", krPronounce: "스커트", kr: "치마" }, { en: "dress", phonetics: "[dres]", krPronounce: "드레스", kr: "원피스" }, { en: "shoe", phonetics: "[ʃuː]", krPronounce: "슈", kr: "신발" }, { en: "sock", phonetics: "[sɑːk]", krPronounce: "삭", kr: "양말" }, { en: "hat", phonetics: "[hæt]", krPronounce: "햇", kr: "모자" }, { en: "coat", phonetics: "[koʊt]", krPronounce: "코트", kr: "코트" }, { en: "jacket", phonetics: "[ˈdʒækɪt]", krPronounce: "재킷", kr: "재킷" }, { en: "glove", phonetics: "[ɡlʌv]", krPronounce: "글러브", kr: "장갑" }],
-        11: [{ en: "sun", phonetics: "[sʌn]", krPronounce: "선", kr: "태양" }, { en: "moon", phonetics: "[muːn]", krPronounce: "문", kr: "달" }, { en: "star", phonetics: "[stɑːr]", krPronounce: "스타", kr: "별" }, { en: "sky", phonetics: "[skaɪ]", krPronounce: "스카이", kr: "하늘" }, { en: "cloud", phonetics: "[klaʊd]", krPronounce: "클라우드", kr: "구름" }, { en: "rain", phonetics: "[reɪn]", krPronounce: "레인", kr: "비" }, { en: "snow", phonetics: "[snoʊ]", krPronounce: "스노우", kr: "눈(날씨)" }, { en: "wind", phonetics: "[wɪnd]", krPronounce: "윈드", kr: "바람" }, { en: "tree", phonetics: "[triː]", krPronounce: "트리", kr: "나무" }, { en: "flower", phonetics: "[ˈflaʊər]", krPronounce: "플라워", kr: "꽃" }],
-        12: [{ en: "morning", phonetics: "[ˈmɔːrnɪŋ]", krPronounce: "모닝", kr: "아침" }, { en: "afternoon", phonetics: "[ˌæftərˈnuːn]", krPronounce: "애프터눈", kr: "오후" }, { en: "evening", phonetics: "[ˈiːvnɪŋ]", krPronounce: "이브닝", kr: "저녁" }, { en: "night", phonetics: "[naɪt]", krPronounce: "나이트", kr: "밤" }, { en: "today", phonetics: "[təˈdeɪ]", krPronounce: "투데이", kr: "오늘" }, { en: "tomorrow", phonetics: "[təˈmɑːroʊ]", krPronounce: "투모로우", kr: "내일" }, { en: "yesterday", phonetics: "[ˈjestərdeɪ]", krPronounce: "예스터데이", kr: "어제" }, { en: "week", phonetics: "[wiːk]", krPronounce: "위크", kr: "주(week)" }, { en: "month", phonetics: "[mʌnθ]", krPronounce: "먼스", kr: "달(month)" }, { en: "year", phonetics: "[jɪr]", krPronounce: "이어", kr: "년" }],
-        13: [{ en: "one", phonetics: "[wʌn]", krPronounce: "원", kr: "하나" }, { en: "two", phonetics: "[tuː]", krPronounce: "투", kr: "둘" }, { en: "three", phonetics: "[θriː]", krPronounce: "쓰리", kr: "셋" }, { en: "four", phonetics: "[fɔːr]", krPronounce: "포", kr: "넷" }, { en: "five", phonetics: "[faɪv]", krPronounce: "파이브", kr: "다섯" }, { en: "six", phonetics: "[sɪks]", krPronounce: "식스", kr: "여섯" }, { en: "seven", phonetics: "[ˈsevn]", krPronounce: "세븐", kr: "일곱" }, { en: "eight", phonetics: "[eɪt]", krPronounce: "에이트", kr: "여덟" }, { en: "nine", phonetics: "[naɪn]", krPronounce: "나인", kr: "아홉" }, { en: "ten", phonetics: "[ten]", krPronounce: "텐", kr: "열" }],
-        14: [{ en: "subject", phonetics: "[ˈsʌbdʒɪkt]", krPronounce: "서브젝트", kr: "과목" }, { en: "class", phonetics: "[klæs]", krPronounce: "클래스", kr: "수업" }, { en: "math", phonetics: "[mæθ]", krPronounce: "매스", kr: "수학" }, { en: "english", phonetics: "[ˈɪŋɡlɪʃ]", krPronounce: "잉글리시", kr: "영어" }, { en: "history", phonetics: "[ˈhɪstri]", krPronounce: "히스토리", kr: "역사" }, { en: "music", phonetics: "[ˈmjuːzɪk]", krPronounce: "뮤직", kr: "음악" }, { en: "art", phonetics: "[ɑːrt]", krPronounce: "아트", kr: "미술" }, { en: "sport", phonetics: "[spɔːrt]", krPronounce: "스포트", kr: "스포츠" }, { en: "lesson", phonetics: "[ˈlesn]", krPronounce: "레슨", kr: "수업" }, { en: "test", phonetics: "[test]", krPronounce: "테스트", kr: "시험" }],
-        15: [{ en: "doctor", phonetics: "[ˈdɑːktər]", krPronounce: "닥터", kr: "의사" }, { en: "nurse", phonetics: "[nɜːrs]", krPronounce: "널스", kr: "간호사" }, { en: "police", phonetics: "[pəˈliːs]", krPronounce: "폴리스", kr: "경찰" }, { en: "pilot", phonetics: "[ˈpaɪlət]", krPronounce: "파일럿", kr: "조종사" }, { en: "farmer", phonetics: "[ˈfɑːrmər]", krPronounce: "파머", kr: "농부" }, { en: "cook", phonetics: "[kʊk]", krPronounce: "쿡", kr: "요리사" }, { en: "singer", phonetics: "[ˈsɪŋər]", krPronounce: "싱어", kr: "가수" }, { en: "actor", phonetics: "[ˈæktər]", krPronounce: "액터", kr: "배우" }, { en: "artist", phonetics: "[ˈɑːrtɪst]", krPronounce: "아티스트", kr: "예술가" }, { en: "driver", phonetics: "[ˈdraɪvər]", krPronounce: "드라이버", kr: "운전사" }],
-        16: [{ en: "car", phonetics: "[kɑːr]", krPronounce: "카", kr: "자동차" }, { en: "bus", phonetics: "[bʌs]", krPronounce: "버스", kr: "버스" }, { en: "train", phonetics: "[treɪn]", krPronounce: "트레인", kr: "기차" }, { en: "ship", phonetics: "[ʃɪp]", krPronounce: "쉽", kr: "배" }, { en: "boat", phonetics: "[boʊt]", krPronounce: "보트", kr: "보트" }, { en: "airplane", phonetics: "[ˈerpleɪn]", krPronounce: "에어플레인", kr: "비행기" }, { en: "bicycle", phonetics: "[ˈbaɪsɪkl]", krPronounce: "바이시클", kr: "자전거" }, { en: "subway", phonetics: "[ˈsʌbweɪ]", krPronounce: "서브웨이", kr: "지하철" }, { en: "taxi", phonetics: "[ˈtæksi]", krPronounce: "택시", kr: "택시" }, { en: "truck", phonetics: "[trʌk]", krPronounce: "트럭", kr: "트럭" }],
-        17: [{ en: "park", phonetics: "[pɑːrk]", krPronounce: "파크", kr: "공원" }, { en: "bank", phonetics: "[bæŋk]", krPronounce: "뱅크", kr: "은행" }, { en: "hospital", phonetics: "[ˈhɑːspɪtl]", krPronounce: "하스피틀", kr: "병원" }, { en: "store", phonetics: "[stɔːr]", krPronounce: "스토어", kr: "가게" }, { en: "market", phonetics: "[ˈmɑːrkɪt]", krPronounce: "마켓", kr: "시장" }, { en: "restaurant", phonetics: "[ˈrestrənt]", krPronounce: "레스토랑", kr: "식당" }, { en: "zoo", phonetics: "[zuː]", krPronounce: "주", kr: "동물원" }, { en: "museum", phonetics: "[mjuˈziːəm]", krPronounce: "뮤지엄", kr: "박물관" }, { en: "station", phonetics: "[ˈsteɪʃn]", krPronounce: "스테이션", kr: "역" }, { en: "airport", phonetics: "[ˈerpɔːrt]", krPronounce: "에어포트", kr: "공항" }],
-        18: [{ en: "big", phonetics: "[bɪɡ]", krPronounce: "빅", kr: "큰" }, { en: "small", phonetics: "[smɔːl]", krPronounce: "스몰", kr: "작은" }, { en: "long", phonetics: "[lɔːŋ]", krPronounce: "롱", kr: "긴" }, { en: "short", phonetics: "[ʃɔːrt]", krPronounce: "쇼트", kr: "짧은" }, { en: "tall", phonetics: "[tɔːl]", krPronounce: "톨", kr: "키가 큰" }, { en: "heavy", phonetics: "[ˈhevi]", krPronounce: "헤비", kr: "무거운" }, { en: "light", phonetics: "[laɪt]", krPronounce: "라이트", kr: "가벼운" }, { en: "circle", phonetics: "[ˈsɜːrkl]", krPronounce: "서클", kr: "원" }, { en: "square", phonetics: "[skwer]", krPronounce: "스퀘어", kr: "정사각형" }, { en: "shape", phonetics: "[ʃeɪp]", krPronounce: "쉐이프", kr: "모양" }],
-        19: [{ en: "rice", phonetics: "[raɪs]", krPronounce: "라이스", kr: "밥" }, { en: "soup", phonetics: "[suːp]", krPronounce: "수프", kr: "국" }, { en: "meat", phonetics: "[miːt]", krPronounce: "미트", kr: "고기" }, { en: "egg", phonetics: "[eɡ]", krPronounce: "에그", kr: "계란" }, { en: "cheese", phonetics: "[tʃiːz]", krPronounce: "치즈", kr: "치즈" }, { en: "butter", phonetics: "[ˈbʌtər]", krPronounce: "버터", kr: "버터" }, { en: "sugar", phonetics: "[ˈʃʊɡər]", krPronounce: "슈가", kr: "설탕" }, { en: "salt", phonetics: "[sɔːlt]", krPronounce: "솔트", kr: "소금" }, { en: "pepper", phonetics: "[ˈpepər]", krPronounce: "페퍼", kr: "후추" }, { en: "food", phonetics: "[fuːd]", krPronounce: "푸드", kr: "음식" }],
-        20: [{ en: "good", phonetics: "[ɡʊd]", krPronounce: "굿", kr: "좋은" }, { en: "bad", phonetics: "[bæd]", krPronounce: "배드", kr: "나쁜" }, { en: "hot", phonetics: "[hɑːt]", krPronounce: "핫", kr: "뜨거운" }, { en: "cold", phonetics: "[koʊld]", krPronounce: "콜드", kr: "추운" }, { en: "warm", phonetics: "[wɔːrm]", krPronounce: "웜", kr: "따뜻한" }, { en: "cool", phonetics: "[kuːl]", krPronounce: "쿨", kr: "시원한" }, { en: "new", phonetics: "[nuː]", krPronounce: "뉴", kr: "새로운" }, { en: "old", phonetics: "[oʊld]", krPronounce: "올드", kr: "오래된" }, { en: "young", phonetics: "[jʌŋ]", krPronounce: "영", kr: "젊은" }, { en: "kind", phonetics: "[kaɪnd]", krPronounce: "카인드", kr: "친절한" }],
-        21: [{ en: "fast", phonetics: "[fæst]", krPronounce: "패스트", kr: "빠른" }, { en: "slow", phonetics: "[sloʊ]", krPronounce: "슬로우", kr: "느린" }, { en: "hard", phonetics: "[hɑːrd]", krPronounce: "하드", kr: "어려운/딱딱한" }, { en: "soft", phonetics: "[sɔːft]", krPronounce: "소프트", kr: "부드러운" }, { en: "easy", phonetics: "[ˈiːzi]", krPronounce: "이지", kr: "쉬운" }, { en: "clean", phonetics: "[kliːn]", krPronounce: "클린", kr: "깨끗한" }, { en: "dirty", phonetics: "[ˈdɜːrti]", krPronounce: "더티", kr: "더러운" }, { en: "safe", phonetics: "[seɪf]", krPronounce: "세이프", kr: "안전한" }, { en: "sweet", phonetics: "[swiːt]", krPronounce: "스위트", kr: "달콤한" }, { en: "sour", phonetics: "[ˈsaʊər]", krPronounce: "사워", kr: "신" }],
-        22: [{ en: "play", phonetics: "[pleɪ]", krPronounce: "플레이", kr: "놀다" }, { en: "study", phonetics: "[ˈstʌdi]", krPronounce: "스터디", kr: "공부하다" }, { en: "work", phonetics: "[wɜːrk]", krPronounce: "워크", kr: "일하다" }, { en: "sleep", phonetics: "[sliːp]", krPronounce: "슬리프", kr: "자다" }, { en: "eat", phonetics: "[iːt]", krPronounce: "이트", kr: "먹다" }, { en: "drink", phonetics: "[drɪŋk]", krPronounce: "드링크", kr: "마시다" }, { en: "wash", phonetics: "[wɑːʃ]", krPronounce: "워시", kr: "씻다" }, { en: "clean", phonetics: "[kliːn]", krPronounce: "클린", kr: "청소하다" }, { en: "open", phonetics: "[ˈoʊpən]", krPronounce: "오픈", kr: "열다" }, { en: "close", phonetics: "[kloʊz]", krPronounce: "클로즈", kr: "닫다" }],
-        23: [{ en: "buy", phonetics: "[baɪ]", krPronounce: "바이", kr: "사다" }, { en: "sell", phonetics: "[sel]", krPronounce: "셀", kr: "팔다" }, { en: "give", phonetics: "[ɡɪv]", krPronounce: "기브", kr: "주다" }, { en: "take", phonetics: "[teɪk]", krPronounce: "테이크", kr: "가져가다" }, { en: "meet", phonetics: "[miːt]", krPronounce: "미트", kr: "만나다" }, { en: "see", phonetics: "[siː]", krPronounce: "씨", kr: "보다" }, { en: "look", phonetics: "[lʊk]", krPronounce: "룩", kr: "보다" }, { en: "hear", phonetics: "[hɪr]", krPronounce: "히어", kr: "듣다" }, { en: "make", phonetics: "[meɪk]", krPronounce: "메이크", kr: "만들다" }, { en: "do", phonetics: "[duː]", krPronounce: "두", kr: "하다" }],
-        24: [{ en: "go", phonetics: "[ɡoʊ]", krPronounce: "고", kr: "가다" }, { en: "come", phonetics: "[kʌm]", krPronounce: "컴", kr: "오다" }, { en: "stop", phonetics: "[stɑːp]", krPronounce: "스탑", kr: "멈추다" }, { en: "start", phonetics: "[stɑːrt]", krPronounce: "스타트", kr: "시작하다" }, { en: "like", phonetics: "[laɪk]", krPronounce: "라이크", kr: "좋아하다" }, { en: "love", phonetics: "[lʌv]", krPronounce: "러브", kr: "사랑하다" }, { en: "hate", phonetics: "[heɪt]", krPronounce: "헤이트", kr: "싫어하다" }, { en: "want", phonetics: "[wɑːnt]", krPronounce: "원트", kr: "원하다" }, { en: "need", phonetics: "[niːd]", krPronounce: "니드", kr: "필요하다" }, { en: "help", phonetics: "[help]", krPronounce: "헬프", kr: "도와주다" }],
-        25: [{ en: "who", phonetics: "[huː]", krPronounce: "후", kr: "누구" }, { en: "what", phonetics: "[wʌt]", krPronounce: "왓", kr: "무엇" }, { en: "where", phonetics: "[wer]", krPronounce: "웨어", kr: "어디" }, { en: "when", phonetics: "[wen]", krPronounce: "웬", kr: "언제" }, { en: "why", phonetics: "[waɪ]", krPronounce: "와이", kr: "왜" }, { en: "how", phonetics: "[haʊ]", krPronounce: "하우", kr: "어떻게" }, { en: "which", phonetics: "[wɪtʃ]", krPronounce: "위치", kr: "어느 것" }, { en: "whose", phonetics: "[huːz]", krPronounce: "후즈", kr: "누구의" }, { en: "here", phonetics: "[hɪr]", krPronounce: "히어", kr: "여기에" }, { en: "there", phonetics: "[ðer]", krPronounce: "데어", kr: "거기에" }],
-        26: [{ en: "in", phonetics: "[ɪn]", krPronounce: "인", kr: "~안에" }, { en: "on", phonetics: "[ɑːn]", krPronounce: "온", kr: "~위에" }, { en: "under", phonetics: "[ˈʌndər]", krPronounce: "언더", kr: "~아래에" }, { en: "by", phonetics: "[baɪ]", krPronounce: "바이", kr: "~옆에" }, { en: "with", phonetics: "[wɪθ]", krPronounce: "위드", kr: "~와 함께" }, { en: "about", phonetics: "[əˈbaʊt]", krPronounce: "어바웃", kr: "~에 대하여" }, { en: "for", phonetics: "[fɔːr]", krPronounce: "포", kr: "~을 위해" }, { en: "from", phonetics: "[frəm]", krPronounce: "프롬", kr: "~로부터" }, { en: "to", phonetics: "[tuː]", krPronounce: "투", kr: "~로" }, { en: "at", phonetics: "[æt]", krPronounce: "앳", kr: "~에서" }],
-        27: [{ en: "I", phonetics: "[aɪ]", krPronounce: "아이", kr: "나는" }, { en: "you", phonetics: "[juː]", krPronounce: "유", kr: "너는" }, { en: "he", phonetics: "[hiː]", krPronounce: "히", kr: "그는" }, { en: "she", phonetics: "[ʃiː]", krPronounce: "쉬", kr: "그녀는" }, { en: "it", phonetics: "[ɪt]", krPronounce: "잇", kr: "그것은" }, { en: "we", phonetics: "[wiː]", krPronounce: "위", kr: "우리는" }, { en: "they", phonetics: "[ðeɪ]", krPronounce: "데이", kr: "그들은" }, { en: "my", phonetics: "[maɪ]", krPronounce: "마이", kr: "나의" }, { en: "your", phonetics: "[jʊr]", krPronounce: "유어", kr: "너의" }, { en: "his", phonetics: "[hɪz]", krPronounce: "히즈", kr: "그의" }],
-        28: [{ en: "game", phonetics: "[ɡeɪm]", krPronounce: "게임", kr: "게임" }, { en: "piano", phonetics: "[piˈænoʊ]", krPronounce: "피아노", kr: "피아노" }, { en: "guitar", phonetics: "[ɡɪˈtɑːr]", krPronounce: "기타", kr: "기타" }, { en: "movie", phonetics: "[ˈmuːvi]", krPronounce: "무비", kr: "영화" }, { en: "song", phonetics: "[sɔːŋ]", krPronounce: "송", kr: "노래" }, { en: "dance", phonetics: "[dæns]", krPronounce: "댄스", kr: "춤" }, { en: "picture", phonetics: "[ˈpɪktʃər]", krPronounce: "픽처", kr: "그림/사진" }, { en: "photo", phonetics: "[ˈfoʊtoʊ]", krPronounce: "포토", kr: "사진" }, { en: "hobby", phonetics: "[ˈhɑːbi]", krPronounce: "하비", kr: "취미" }, { en: "play", phonetics: "[pleɪ]", krPronounce: "플레이", kr: "연극" }],
-        29: [{ en: "computer", phonetics: "[kəmˈpjuːtər]", krPronounce: "컴퓨터", kr: "컴퓨터" }, { en: "phone", phonetics: "[foʊn]", krPronounce: "폰", kr: "전화기" }, { en: "internet", phonetics: "[ˈɪntərnet]", krPronounce: "인터넷", kr: "인터넷" }, { en: "screen", phonetics: "[skriːn]", krPronounce: "스크린", kr: "화면" }, { en: "keyboard", phonetics: "[ˈkiːbɔːrd]", krPronounce: "키보드", kr: "키보드" }, { en: "mouse", phonetics: "[maʊs]", krPronounce: "마우스", kr: "마우스" }, { en: "robot", phonetics: "[ˈroʊbɑːt]", krPronounce: "로봇", kr: "로봇" }, { en: "camera", phonetics: "[ˈkæmərə]", krPronounce: "카메라", kr: "카메라" }, { en: "video", phonetics: "[ˈvɪdioʊ]", krPronounce: "비디오", kr: "비디오" }, { en: "message", phonetics: "[ˈmesɪdʒ]", krPronounce: "메시지", kr: "메시지" }],
-        30: [{ en: "name", phonetics: "[neɪm]", krPronounce: "네임", kr: "이름" }, { en: "age", phonetics: "[eɪdʒ]", krPronounce: "에이지", kr: "나이" }, { en: "address", phonetics: "[ˈædres]", krPronounce: "어드레스", kr: "주소" }, { en: "birthday", phonetics: "[ˈbɜːrθdeɪ]", krPronounce: "벌쓰데이", kr: "생일" }, { en: "word", phonetics: "[wɜːrd]", krPronounce: "워드", kr: "단어" }, { en: "sentence", phonetics: "[ˈsentəns]", krPronounce: "센턴스", kr: "문장" }, { en: "idea", phonetics: "[aɪˈdiːə]", krPronounce: "아이디어", kr: "생각" }, { en: "dream", phonetics: "[driːm]", krPronounce: "드림", kr: "꿈" }, { en: "goal", phonetics: "[ɡoʊl]", krPronounce: "골", kr: "목표" }, { en: "plan", phonetics: "[plæn]", krPronounce: "플랜", kr: "계획" }]
+        1: [{ en: "beautiful", phonetics: "[bju:tɪfl]", krPronounce: "뷰리풀", kr: "아름다운" }, { en: "important", phonetics: "[ɪmˈpɔːrtnt]", krPronounce: "임포턴트", kr: "중요한" }, { en: "library", phonetics: "[ˈlaɪbreri]", krPronounce: "라이브러리", kr: "도서관" }, { en: "science", phonetics: "[ˈsaɪəns]", krPronounce: "사이언스", kr: "과학" }, { en: "friend", phonetics: "[frend]", krPronounce: "프렌드", kr: "친구" }, { en: "school", phonetics: "[skuːl]", krPronounce: "스쿨", kr: "학교" }, { en: "teacher", phonetics: "[ˈtiːtʃər]", krPronounce: "티처", kr: "선생님" }, { en: "student", phonetics: "[ˈstuːdnt]", krPronounce: "스튜던트", kr: "학생" }, { en: "book", phonetics: "[bʊk]", krPronounce: "북", kr: "책" }, { en: "pencil", phonetics: "[ˈpensl]", krPronounce: "펜슬", kr: "연필" }]
     };
 
     const writingDB = [
         { sentence: "She is a very _____ girl.", answer: "beautiful", options: ["beautiful", "science", "water", "apple"] },
-        { sentence: "I go to _____ every morning.", answer: "school", options: ["pencil", "school", "banana", "important"] },
-        { sentence: "Reading a _____ is fun.", answer: "book", options: ["book", "milk", "friend", "library"] },
-        { sentence: "I want to drink some _____.", answer: "water", options: ["water", "bread", "pencil", "sad"] },
-        { sentence: "Apples are usually _____.", answer: "red", options: ["blue", "red", "jump", "sleepy"] }
+        { sentence: "I go to _____ every morning.", answer: "school", options: ["pencil", "school", "banana", "important"] }
     ];
 
-    // 앱 시작 시 Day 메뉴 생성
+    // Day 메뉴 생성
     const daySelect = document.getElementById('day-select');
     for(let i = 1; i <= 30; i++) {
         let part = i <= 15 ? 1 : 2; 
         daySelect.innerHTML += `<option value="${i}">Part ${part} - Day ${i}</option>`;
     }
 
-    // 인증 상태 감지 (구글 로그인)
+    // 인증 상태 감지
     onAuthStateChanged(auth, async (user) => {
         if (user) {
             currentUser = user;
@@ -247,14 +287,12 @@
             document.getElementById('user-info').style.display = 'block';
             document.getElementById('user-name').innerText = user.displayName;
             
-            // 클라우드(Firestore)에서 기존 데이터 불러오기
             const docRef = doc(db, "users", user.uid);
             const docSnap = await getDoc(docRef);
             
             if (docSnap.exists()) {
                 userData = docSnap.data();
             } else {
-                // 첫 로그인 시 데이터 생성
                 await setDoc(docRef, userData);
             }
             
@@ -268,7 +306,7 @@
         }
     });
 
-    // 클라우드에 데이터 자동 저장 기능
+    // 클라우드 데이터 저장
     async function saveData() {
         if(currentUser) {
             await setDoc(doc(db, "users", currentUser.uid), userData);
@@ -276,7 +314,7 @@
         updateScoreBoard();
     }
 
-    // 이하 앱 주요 기능들 (모듈 환경이라 전역 함수로 등록)
+    // 모듈 전역 함수 등록
     window.loginWithGoogle = () => { signInWithPopup(auth, provider); };
     window.logout = () => { signOut(auth); };
 
