@@ -6,15 +6,15 @@
     <title>초등 6학년 영단어 마스터</title>
     <style>
         :root {
-            --primary: #4CAF50; /* 풋풋한 초록색 */
-            --secondary: #81C784; /* 부드러운 초록색 */
-            --background: #F1F8E9; /* 아주 연한 초록색 바탕 */
+            --primary: #FFD60A; /* 🌟 image_29.png와 같은 밝고 선명한 노란색 (VOCA 책 느낌) */
+            --secondary: #81C784; /* 부드러운 초록색 (앱 포인트) */
+            --background: #FFFFFF; /* 흰색 배경 */
             --text: #333333;
             --google-blue: #4285F4;
         }
         body {
             font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
-            background-color: var(--background);
+            background-color: var(--primary); /* 전체 배경을 노란색으로 */
             color: var(--text);
             margin: 0;
             padding: 0;
@@ -25,13 +25,13 @@
         #app-container {
             width: 100%;
             max-width: 480px;
-            background-color: white;
+            background-color: white; /* 폰 화면 내부만 흰색 배경 */
             min-height: 100vh;
             box-shadow: 0 0 15px rgba(0,0,0,0.1);
             position: relative;
         }
         header {
-            background-color: var(--primary);
+            background-color: var(--secondary); /* 풋풋한 초록색 */
             color: white;
             padding: 15px;
             text-align: center;
@@ -40,7 +40,7 @@
         }
         #user-info { font-size: 0.9rem; margin-top: 8px; font-weight: normal; display: none; }
         .logout-btn {
-            background: white; color: var(--primary); border: none; padding: 4px 10px;
+            background: white; color: var(--secondary); border: none; padding: 4px 10px;
             border-radius: 5px; font-size: 0.8rem; cursor: pointer; font-weight: bold; margin-left: 10px;
         }
         .score-board {
@@ -48,7 +48,7 @@
             background-color: #E8F5E9; padding: 15px 20px; border-bottom: 2px solid var(--secondary);
         }
         .stars { color: #FFC107; font-size: 1.5rem; letter-spacing: 2px; }
-        .score { font-weight: bold; font-size: 1.1rem; color: var(--primary); }
+        .score { font-weight: bold; font-size: 1.1rem; color: var(--secondary); }
         .nav-tabs {
             display: flex; background-color: white; border-bottom: 2px solid #eee; overflow-x: auto;
         }
@@ -56,13 +56,13 @@
             padding: 12px 10px; flex: 1; text-align: center; cursor: pointer;
             font-weight: bold; color: #777; font-size: 0.9rem; white-space: nowrap;
         }
-        .tab.active { color: var(--primary); border-bottom: 3px solid var(--primary); }
+        .tab.active { color: var(--secondary); border-bottom: 3px solid var(--secondary); }
         .section { display: none; padding: 20px; padding-bottom: 60px; }
         .section.active { display: block; }
         
-        h2 { color: var(--primary); margin-top: 0; border-bottom: 2px dashed var(--secondary); padding-bottom: 10px; }
+        h2 { color: var(--secondary); margin-top: 0; border-bottom: 2px dashed var(--secondary); padding-bottom: 10px; }
         .btn {
-            display: block; width: 100%; padding: 15px; background-color: var(--primary);
+            display: block; width: 100%; padding: 15px; background-color: var(--secondary);
             color: white; border: none; border-radius: 10px; font-size: 1.1rem;
             font-weight: bold; margin-top: 15px; cursor: pointer; transition: 0.2s;
         }
@@ -81,7 +81,7 @@
         }
         
         .quiz-card { text-align: center; background: #fafafa; padding: 20px; border-radius: 10px; border: 1px solid #eee; }
-        .quiz-question { font-size: 1.8rem; margin-bottom: 20px; font-weight: bold; color: var(--primary); }
+        .quiz-question { font-size: 1.8rem; margin-bottom: 20px; font-weight: bold; color: var(--secondary); }
         .quiz-options { display: flex; flex-direction: column; gap: 10px; }
         .quiz-option {
             padding: 15px; border: 2px solid var(--secondary); border-radius: 8px;
@@ -94,77 +94,74 @@
         /* === 🌟 로그인 화면 업그레이드 CSS (New) === */
         #login-overlay {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background-color: white; display: flex; flex-direction: column;
+            background-color: white; /* 폰 화면 내부만 흰색 배경 */
+            display: flex; flex-direction: column;
             justify-content: flex-start; align-items: center; z-index: 1000;
         }
 
-        /* 시안 상단 일러스트레이션 (이미지가 없으므로 CSS로 대체) */
+        /* 시안 상단 일러스트레이션 영역 */
         .login-illustration {
-            width: 100%;
-            height: 50%; /* 화면의 절반 차지 */
-            background-color: #E8F5E9; /* 부드러운 연초록색 */
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-            margin-bottom: 40px;
+            width: 100%; height: 50%; /* 화면의 절반 차지 */
+            background-color: white; display: flex; justify-content: center; align-items: center;
+            position: relative; margin-bottom: 40px;
         }
-
-        /* 나중에 원장님께서 여기에 학생 일러스트 이미지를 넣으시면 됩니다! */
+        /* image_15.png의 학생 일러스트 이미지를 CSS로 대체 */
         .login-illustration::before {
-            content: "";
-            position: absolute;
-            width: 150px;
-            height: 150px;
+            content: ""; position: absolute; width: 200px; height: 200px;
             background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Globe_icon.svg/512px-Globe_icon.svg.png') no-repeat center center / contain;
-            opacity: 0.2;
+            opacity: 0.1;
         }
 
-        /* 시안 타이틀 Typography 적용 */
-        #login-overlay h1 {
-            color: #388E3C; /* 시안과 같은 진초록색 */
-            font-size: 2.2rem; /* 더 크게 */
-            font-weight: 800; /* 더 굵게 */
-            margin-bottom: 15px; /* 서브 문구와의 간격 */
+        /* VOCA 제목 및 부제목 배치 (image_29.png 스타일) */
+        .title-group {
+            width: 100%; display: flex; align-items: flex-start;
+            padding-left: 20px; box-sizing: border-box; margin-bottom: 50px;
+        }
+
+        .title-group h1 {
+            color: #000000; font-size: 4rem; font-weight: 900;
+            writing-mode: vertical-rl; /* VOCA 세로 배치 */
+            margin: 0; padding: 0; line-height: 1; margin-right: 15px;
         }
         
-        #login-overlay p {
-            color: #777;
-            font-size: 1.1rem;
-            margin-bottom: 50px; /* 로그인 버튼과의 간격 */
+        .title-group p {
+            color: #000000; font-size: 1.2rem; font-weight: bold;
+            text-align: left; margin: 0; padding: 0; line-height: 1.2;
+            margin-top: 10px; /* 제목과 상단 맞춤 */
         }
 
-        /* 🌟 시안 Google 알약 모양(Pill-shape) 버튼 리디자인 */
+        /* 🌟 image_30.png의 Google 알약 모양(Pill-shape) 버튼 리디자인 영역 */
         .modern-google-btn {
-            background-color: var(--primary); /* 시안 상단 프라이머리 색상 */
-            color: white;
-            padding: 15px 40px;
-            font-size: 1.1rem;
-            border: none;
+            background-color: white; /* 흰색 버튼 배경 */
+            color: #333; /* 검은색 텍스트 */
+            padding: 15px 40px; font-size: 1.1rem;
+            border: 1px solid #ddd; /* Canva 예시처럼 테두리 추가 */
             border-radius: 50px; /* 알약 모양 */
-            cursor: pointer;
-            font-weight: bold;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* 더 부드러운 그림자 */
-            display: flex;
-            align-items: center;
-            gap: 15px; /* 로고와 글씨 간격 */
-            transition: 0.2s;
+            cursor: pointer; font-weight: normal; /* Canva 예시처럼 일반 서체 */
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: flex; align-items: center;
+            gap: 15px; /* 로고와 글씨 간격 */ transition: 0.2s;
         }
-        .modern-google-btn:hover { background-color: #388E3C; box-shadow: 0 6px 10px rgba(0,0,0,0.15); }
+        .modern-google-btn:hover { background-color: #fafafa; box-shadow: 0 6px 10px rgba(0,0,0,0.15); }
 
-        /* 구글 'G' 로고 (CSS로 간단하게 구현) */
+        /* 정확한 구글 로고 ('G' 아이콘) (CSS로 간단하게 구현) */
         .google-icon {
-            width: 20px;
-            height: 20px;
+            width: 20px; height: 20px;
             background-color: white;
             color: var(--google-blue);
             font-family: 'Open Sans', sans-serif;
             font-weight: bold;
             font-size: 1rem;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            display: flex; justify-content: center; align-items: center;
             border-radius: 50%;
+        }
+
+        /* 버튼 상단 친근한 로그인 안내 문구 */
+        .login-guide {
+            color: #333; font-size: 1.2rem; font-weight: bold;
+            margin-bottom: 10px; /* 버튼과의 간격 */
+        }
+        .login-sub {
+            color: #777; font-size: 0.9rem; margin-bottom: 30px;
         }
     </style>
 </head>
@@ -176,12 +173,19 @@
             <p style="text-align:center; color: #888; padding: 20px; font-size: 0.9rem;">(영단어가 춤추는 그림책 일러스트 영역)</p>
         </div>
         
-        <h1>영어 단어 마스터</h1>
-        <p>내 계정으로 로그인하고 점수를 모아보세요!</p>
+        <div class="title-group">
+            <h1>VOCA</h1>
+            <div>
+                <p>반드시 알아야 할<br>초등 필수 영단어</p>
+            </div>
+        </div>
         
+        <div class="login-guide">Google로 간편하게 로그인</div>
+        <div class="login-sub">내 계정으로 로그인하고 점수를 모아보세요!</div>
+
         <button class="modern-google-btn" onclick="loginWithGoogle()">
             <div class="google-icon">G</div>
-            Google 계정으로 시작하기
+            <span style="font-weight: normal; color: #333;">Google로</span> <span style="font-weight: bold; color: #333;">계속하기</span>
         </button>
     </div>
 
