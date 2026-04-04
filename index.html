@@ -56,6 +56,8 @@
         }
         .modern-google-btn:hover { background-color: #f8f8f8; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
         .modern-google-btn img { width: 24px; height: 24px; }
+        
+        /* 🌟 제작자 마크 석현쌤으로 원복 */
         .creator-mark { position: absolute; bottom: 20px; right: 20px; color: #555; font-size: 0.9rem; font-weight: bold; opacity: 0.8; }
 
         header { background-color: var(--secondary); color: white; padding: 15px; text-align: center; font-size: 1.3rem; font-weight: bold; }
@@ -130,7 +132,7 @@
                 <span style="font-weight: normal;">Google로</span> <span style="font-weight: bold;">계속하기</span>
             </button>
         </div>
-        <div class="creator-mark">제작자: spgongsu</div>
+        <div class="creator-mark">제작자: 석현쌤</div>
     </div>
 
     <header>
@@ -332,7 +334,6 @@
     window.loginWithGoogle = () => { signInWithPopup(auth, provider); };
     window.logout = () => { signOut(auth); };
 
-    // 🌟 오류 해결 1: 탭 전환 시 해당 메뉴 내용 새롭게 렌더링 (초기화)
     window.switchTab = (tabId) => {
         document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
         document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
@@ -341,7 +342,6 @@
         
         if(tabId === 'dashboard') window.updateDashboard();
         
-        // 메뉴 이동할 때마다 퀴즈 화면 초기화
         if(tabId === 'quiz') {
             document.getElementById('quiz-content').innerHTML = `
                 <p>오늘 학습한 단어의 퀴즈를 시작합니다!</p>
@@ -400,6 +400,12 @@
             });
         }
         document.getElementById('dash-total-words').innerText = totalWords;
+
+        document.getElementById('score-display').innerText = userData.score || 0;
+        const starCount = Math.min(5, Math.floor((userData.score || 0) / 200));
+        let starString = "";
+        for (let i = 0; i < 5; i++) starString += (i < starCount) ? "★" : "☆";
+        document.getElementById('star-display').innerText = starString;
     };
 
     window.addScore = (points) => {
@@ -478,14 +484,12 @@
         renderQuiz('quiz-content');
     };
 
-    // 🌟 오류 해결 2: 복습 퀴즈 로직 수정 (오직 [학습완료]된 단원만 출제)
     window.startReviewQuiz = () => {
         if (!userData.completedDays || userData.completedDays.length === 0) {
             return alert("아직 학습을 완료한 단원이 없습니다. 1. 학습 메뉴에서 먼저 단원을 학습 완료해 주세요!");
         }
 
         let allLearned = [];
-        // completedDays에 등록된 Day 번호에서만 단어를 추출합니다.
         userData.completedDays.forEach(day => {
             if(wordDB[day]) allLearned.push(...wordDB[day]);
         });
