@@ -3,11 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>초등 6학년 영단어 마스터</title>
+    
+    <title>초등 필수 영단어 학습</title>
+    <meta property="og:title" content="초등 필수 영단어 학습">
+    <meta property="og:description" content="매일매일 재미있게! 내 계정으로 로그인하고 영단어를 정복해 보세요.">
+    <meta property="og:type" content="website">
+
     <style>
         :root {
-            --primary: #FFD60A; 
-            --secondary: #4CAF50; 
+            --primary: #FFD60A; /* 쨍하고 트렌디한 노란색 배경 */
+            --secondary: #4CAF50; /* 앱 메인 초록색 */
             --background: #F1F8E9; 
             --text: #333333;
         }
@@ -59,7 +64,7 @@
         #user-info { font-size: 0.9rem; margin-top: 8px; font-weight: normal; display: none; }
         .logout-btn { background: white; color: var(--secondary); border: none; padding: 4px 10px; border-radius: 5px; font-size: 0.8rem; cursor: pointer; font-weight: bold; margin-left: 10px; }
         
-        /* 탭 메뉴 (대시보드 추가) */
+        /* 탭 메뉴 */
         .nav-tabs { display: flex; background-color: white; border-bottom: 2px solid #eee; overflow-x: auto; }
         .tab { padding: 12px 5px; flex: 1; text-align: center; cursor: pointer; font-weight: bold; color: #777; font-size: 0.85rem; white-space: nowrap; }
         .tab.active { color: var(--secondary); border-bottom: 3px solid var(--secondary); }
@@ -114,7 +119,7 @@
     </div>
 
     <header>
-        영어 단어 마스터
+        초등 필수 영단어 학습
         <div id="user-info"><span id="user-name"></span> 학생 <button class="logout-btn" onclick="logout()">로그아웃</button></div>
     </header>
 
@@ -146,6 +151,7 @@
         <select id="day-select" class="day-selector" onchange="loadDayWords()"></select>
         <div id="word-list"></div>
         <button class="btn" id="finish-learn-btn" onclick="completeLearning()">학습 완료하기</button>
+        <p id="completed-status-text" style="text-align:center; color:#388E3C; font-weight:bold; font-size:1.2rem; margin-top:10px; display:none;">✅ 이 단원은 학습을 완료했습니다.</p>
         <p id="time-display" style="text-align:center; color:#666; font-weight:bold;"></p>
     </div>
 
@@ -194,9 +200,11 @@
     const provider = new GoogleAuthProvider();
 
     let currentUser = null;
+    // 🌟 completedDays 배열 추가
     let userData = { 
         score: 0, 
         wrongWords: [], 
+        completedDays: [],
         currentDay: 1,
         todayScore: 0,
         lastLoginDate: "",
@@ -271,7 +279,9 @@
             
             if (docSnap.exists()) {
                 userData = docSnap.data();
-                // 🌟 오늘 날짜 체크 로직 (오늘 점수 및 학습 단어 리셋)
+                if(!userData.wrongWords) userData.wrongWords = [];
+                if(!userData.completedDays) userData.completedDays = [];
+                
                 const todayStr = new Date().toDateString();
                 if(userData.lastLoginDate !== todayStr) {
                     userData.todayScore = 0;
@@ -280,11 +290,13 @@
                 }
             } else {
                 userData.lastLoginDate = new Date().toDateString();
+                userData.wrongWords = [];
+                userData.completedDays = [];
                 await setDoc(docRef, userData);
             }
             
             daySelect.value = userData.currentDay || 1;
-            updateDashboard(); // 대시보드 업데이트
+            window.updateDashboard(); 
             loadDayWords();
         } else {
             currentUser = null;
@@ -294,8 +306,12 @@
     });
 
     async function saveData() {
-        if(currentUser) await setDoc(doc(db, "users", currentUser.uid), userData);
-        updateDashboard();
+        if(currentUser) {
+            try {
+                await setDoc(doc(db, "users", currentUser.uid), userData);
+            } catch(e) { console.error("데이터 저장 에러:", e); }
+        }
+        window.updateDashboard();
     }
 
     window.loginWithGoogle = () => { signInWithPopup(auth, provider); };
@@ -306,42 +322,51 @@
         document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
         document.querySelector(`.tab[onclick="switchTab('${tabId}')"]`).classList.add('active');
         document.getElementById(`${tabId}-section`).classList.add('active');
+        if(tabId === 'dashboard') window.updateDashboard();
     };
 
-    // 🌟 대시보드 렌더링 함수
+    // 🌟 대시보드 및 오답 노트 렌더링 로직 강화
     window.updateDashboard = () => {
+        if(!userData) return;
         document.getElementById('dash-today-score').innerText = userData.todayScore || 0;
         document.getElementById('dash-today-words').innerText = userData.todayLearnedWords || 0;
         document.getElementById('dash-total-score').innerText = userData.score || 0;
         
-        // 총 학습 단어 계산 (현재 Day 기준)
         let totalWords = 0;
-        for(let i = 1; i < (userData.currentDay || 1); i++) {
-            if(wordDB[i]) totalWords += wordDB[i].length;
+        if(userData.completedDays) {
+            userData.completedDays.forEach(day => {
+                if(wordDB[day]) totalWords += wordDB[day].length;
+            });
         }
         document.getElementById('dash-total-words').innerText = totalWords;
 
-        // 상단 점수판 동기화
         document.getElementById('score-display').innerText = userData.score || 0;
         const starCount = Math.min(5, Math.floor((userData.score || 0) / 200));
         let starString = "";
         for (let i = 0; i < 5; i++) starString += (i < starCount) ? "★" : "☆";
         document.getElementById('star-display').innerText = starString;
 
-        // 오답 노트 렌더링
         const wrongListContainer = document.getElementById('dash-wrong-list');
         wrongListContainer.innerHTML = '';
-        if(!userData.wrongWords || userData.wrongWords.length === 0) {
+        
+        if(!userData.wrongWords || !Array.isArray(userData.wrongWords) || userData.wrongWords.length === 0) {
             wrongListContainer.innerHTML = '<p style="text-align:center; color:#888; padding:20px;">아직 틀린 단어가 없습니다. 훌륭해요!</p>';
         } else {
+            let hasValidWords = false;
             userData.wrongWords.forEach(w => {
-                wrongListContainer.innerHTML += `
-                    <div class="wrong-item">
-                        <span class="wrong-en">${w.en}</span>
-                        <span class="wrong-kr">${w.kr}</span>
-                    </div>
-                `;
+                if(w && w.en && w.kr) {
+                    hasValidWords = true;
+                    wrongListContainer.innerHTML += `
+                        <div class="wrong-item">
+                            <span class="wrong-en">${w.en}</span>
+                            <span class="wrong-kr">${w.kr}</span>
+                        </div>
+                    `;
+                }
             });
+            if(!hasValidWords) {
+                wrongListContainer.innerHTML = '<p style="text-align:center; color:#888; padding:20px;">아직 틀린 단어가 없습니다. 훌륭해요!</p>';
+            }
         }
     };
 
@@ -349,6 +374,7 @@
         userData.score = (userData.score || 0) + points;
         if(points > 0) userData.todayScore = (userData.todayScore || 0) + points;
         if (userData.score < 0) userData.score = 0; 
+        // 🌟 오답 처리 등에서 addScore 호출 시 데이터 자동 저장됨
         saveData();
     };
 
@@ -361,6 +387,19 @@
     window.loadDayWords = () => {
         const day = document.getElementById('day-select').value;
         userData.currentDay = parseInt(day);
+        
+        // 🌟 진도 체크 로직 (완료 여부 확인)
+        const btn = document.getElementById('finish-learn-btn');
+        const statusText = document.getElementById('completed-status-text');
+        
+        if (userData.completedDays && userData.completedDays.includes(userData.currentDay)) {
+            btn.innerText = "다시 학습하기";
+            statusText.style.display = "block";
+        } else {
+            btn.innerText = "학습 완료하기";
+            statusText.style.display = "none";
+        }
+
         saveData();
         
         const listContainer = document.getElementById('word-list');
@@ -383,7 +422,7 @@
         document.getElementById('time-display').innerText = "";
     };
 
-    // 🌟 학습 완료 시 동작 변경 (대시보드로 이동)
+    // 🌟 학습 완료 시 (단어수 카운팅 방어 로직 포함)
     window.completeLearning = () => {
         const day = userData.currentDay;
         const wordsCount = wordDB[day] ? wordDB[day].length : 0;
@@ -393,11 +432,18 @@
         const min = Math.floor(timeDiff / 60);
         const sec = timeDiff % 60;
         
-        userData.todayLearnedWords = (userData.todayLearnedWords || 0) + wordsCount;
-        window.addScore(10);
+        if (!userData.completedDays) userData.completedDays = [];
         
-        alert(`학습 완료! (소요 시간: ${min}분 ${sec}초) 10점을 획득했습니다.\n대시보드로 이동하여 현황을 확인하세요.`);
-        switchTab('dashboard'); // 대시보드로 복귀
+        if (!userData.completedDays.includes(day)) {
+            userData.completedDays.push(day);
+            userData.todayLearnedWords = (userData.todayLearnedWords || 0) + wordsCount;
+            window.addScore(10); // 점수는 내부에서 saveData 호출
+            alert(`학습 완료! (소요 시간: ${min}분 ${sec}초) 10점을 획득했습니다.\n대시보드로 이동합니다.`);
+        } else {
+            alert(`복습 완료! (소요 시간: ${min}분 ${sec}초)\n대시보드로 이동합니다.`);
+        }
+        
+        switchTab('dashboard');
     };
 
     window.startDailyQuiz = () => {
@@ -433,7 +479,6 @@
         renderQuiz('review-content');
     };
 
-    // 🌟 퀴즈 완료 시 대시보드로 이동
     function renderQuiz(containerId) {
         if (currentQIndex >= quizList.length) {
             document.getElementById(containerId).innerHTML = `
@@ -491,6 +536,7 @@
         handleAnswerResult(input === correct);
     };
 
+    // 🌟 오답 노트 데이터 갱신 버그 완벽 해결
     function handleAnswerResult(isCorrect) {
         const q = quizList[currentQIndex];
         if (isCorrect) {
@@ -498,12 +544,13 @@
             window.addScore(5);
         } else {
             alert(`틀렸습니다. 정답은 '${q.en} (${q.kr})' 입니다. (-2점)`);
-            window.addScore(-2);
             if (!userData.wrongWords) userData.wrongWords = [];
             if (!userData.wrongWords.find(w => w.en === q.en)) {
-                userData.wrongWords.push(q);
-                saveData();
+                // 원본 객체가 훼손되지 않도록 새 객체로 push
+                userData.wrongWords.push({ en: q.en, kr: q.kr, phonetics: q.phonetics, krPronounce: q.krPronounce });
             }
+            // addScore 안에서 saveData() 및 updateDashboard()가 연달아 호출됨
+            window.addScore(-2); 
         }
         currentQIndex++;
         const activeContainer = document.getElementById('quiz-section').classList.contains('active') ? 'quiz-content' : 'review-content';
@@ -516,7 +563,6 @@
         renderWriting();
     };
 
-    // 🌟 작문 완료 시 대시보드로 이동
     function renderWriting() {
         if (currentQIndex >= quizList.length) {
             document.getElementById('writing-content').innerHTML = `
